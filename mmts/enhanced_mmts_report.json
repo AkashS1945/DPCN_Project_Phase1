@@ -1,0 +1,242 @@
+{
+  "analysis_date": "2025-10-24 21:51:08",
+  "dataset": "MMTS Hyderabad - Enhanced Analysis",
+  "network_overview": {
+    "stations": 54,
+    "connections": 54,
+    "density": 0.0377
+  },
+  "top_critical_hubs": [
+    {
+      "stop_id": "STPD",
+      "name": "SITAFALMANDI",
+      "betweenness_centrality": 0.6604,
+      "degree_centrality": 0.0566,
+      "total_services": 80,
+      "first_service": "04:14",
+      "last_service": "24:05",
+      "avg_frequency_minutes": 15.1,
+      "peak_hours": "Morning: 16 services, Evening: 17 services"
+    },
+    {
+      "stop_id": "MJF",
+      "name": "MALKAJGIRI",
+      "betweenness_centrality": 0.5508,
+      "degree_centrality": 0.0566,
+      "total_services": 7,
+      "first_service": "08:19",
+      "last_service": "19:21",
+      "avg_frequency_minutes": 110.2,
+      "peak_hours": "Morning: 1 services, Evening: 2 services"
+    },
+    {
+      "stop_id": "LGDH",
+      "name": "LALAGUDA GATE",
+      "betweenness_centrality": 0.4877,
+      "degree_centrality": 0.0377,
+      "total_services": 7,
+      "first_service": "08:22",
+      "last_service": "19:25",
+      "avg_frequency_minutes": 110.3,
+      "peak_hours": "Morning: 1 services, Evening: 2 services"
+    },
+    {
+      "stop_id": "SC",
+      "name": "SECUNDERABAD",
+      "betweenness_centrality": 0.4572,
+      "degree_centrality": 0.0377,
+      "total_services": 75,
+      "first_service": "04:10",
+      "last_service": "24:10",
+      "avg_frequency_minutes": 16.2,
+      "peak_hours": "Morning: 16 services, Evening: 15 services"
+    },
+    {
+      "stop_id": "JET",
+      "name": "JAMES STREET",
+      "betweenness_centrality": 0.4441,
+      "degree_centrality": 0.0377,
+      "total_services": 68,
+      "first_service": "04:53",
+      "last_service": "22:54",
+      "avg_frequency_minutes": 16.1,
+      "peak_hours": "Morning: 16 services, Evening: 15 services"
+    },
+    {
+      "stop_id": "SJVP",
+      "name": "SANJEEVAIAH PARK",
+      "betweenness_centrality": 0.4296,
+      "degree_centrality": 0.0566,
+      "total_services": 68,
+      "first_service": "04:52",
+      "last_service": "22:52",
+      "avg_frequency_minutes": 16.1,
+      "peak_hours": "Morning: 15 services, Evening: 15 services"
+    },
+    {
+      "stop_id": "BMT",
+      "name": "BEGUMPET",
+      "betweenness_centrality": 0.3353,
+      "degree_centrality": 0.0566,
+      "total_services": 108,
+      "first_service": "04:45",
+      "last_service": "22:49",
+      "avg_frequency_minutes": 10.1,
+      "peak_hours": "Morning: 26 services, Evening: 25 services"
+    },
+    {
+      "stop_id": "ATC",
+      "name": "ARTS COLLEGE",
+      "betweenness_centrality": 0.3353,
+      "degree_centrality": 0.0377,
+      "total_services": 80,
+      "first_service": "04:16",
+      "last_service": "24:03",
+      "avg_frequency_minutes": 15.0,
+      "peak_hours": "Morning: 16 services, Evening: 17 services"
+    },
+    {
+      "stop_id": "NCHS",
+      "name": "NATURE CURE HOSPITAL",
+      "betweenness_centrality": 0.312,
+      "degree_centrality": 0.0377,
+      "total_services": 108,
+      "first_service": "04:47",
+      "last_service": "22:47",
+      "avg_frequency_minutes": 10.1,
+      "peak_hours": "Morning: 26 services, Evening: 25 services"
+    },
+    {
+      "stop_id": "JOO",
+      "name": "JAMAI OSMANIA",
+      "betweenness_centrality": 0.312,
+      "degree_centrality": 0.0377,
+      "total_services": 80,
+      "first_service": "04:18",
+      "last_service": "24:01",
+      "avg_frequency_minutes": 15.0,
+      "peak_hours": "Morning: 16 services, Evening: 17 services"
+    }
+  ],
+  "alternative_routes_analysis": {
+    "SITAFALMANDI": {
+      "neighbors_affected": 3,
+      "alternative_connections": [
+        {
+          "connection": "SECUNDERABAD \u2194 ARTS COLLEGE",
+          "alternative_path": "NO ALTERNATIVE PATH",
+          "new_hops": "No path",
+          "previous_hops": 2
+        },
+        {
+          "connection": "SECUNDERABAD \u2194 LALAGUDA GATE",
+          "alternative_path": "NO ALTERNATIVE PATH",
+          "new_hops": "No path",
+          "previous_hops": 2
+        },
+        {
+          "connection": "ARTS COLLEGE \u2194 LALAGUDA GATE",
+          "alternative_path": "NO ALTERNATIVE PATH",
+          "new_hops": "No path",
+          "previous_hops": 2
+        }
+      ]
+    },
+    "MALKAJGIRI": {
+      "neighbors_affected": 3,
+      "alternative_connections": [
+        {
+          "connection": "CHARLAPALLI \u2194 LALAGUDA GATE",
+          "alternative_path": "NO ALTERNATIVE PATH",
+          "new_hops": "No path",
+          "previous_hops": 2
+        },
+        {
+          "connection": "CHARLAPALLI \u2194 DAYANAND NAGAR",
+          "alternative_path": "NO ALTERNATIVE PATH",
+          "new_hops": "No path",
+          "previous_hops": 2
+        },
+        {
+          "connection": "LALAGUDA GATE \u2194 DAYANAND NAGAR",
+          "alternative_path": "NO ALTERNATIVE PATH",
+          "new_hops": "No path",
+          "previous_hops": 2
+        }
+      ]
+    },
+    "LALAGUDA GATE": {
+      "neighbors_affected": 2,
+      "alternative_connections": [
+        {
+          "connection": "MALKAJGIRI \u2194 SITAFALMANDI",
+          "alternative_path": "NO ALTERNATIVE PATH",
+          "new_hops": "No path",
+          "previous_hops": 2
+        }
+      ]
+    },
+    "SECUNDERABAD": {
+      "neighbors_affected": 2,
+      "alternative_connections": [
+        {
+          "connection": "SITAFALMANDI \u2194 JAMES STREET",
+          "alternative_path": "NO ALTERNATIVE PATH",
+          "new_hops": "No path",
+          "previous_hops": 2
+        }
+      ]
+    },
+    "JAMES STREET": {
+      "neighbors_affected": 2,
+      "alternative_connections": [
+        {
+          "connection": "SECUNDERABAD \u2194 SANJEEVAIAH PARK",
+          "alternative_path": "NO ALTERNATIVE PATH",
+          "new_hops": "No path",
+          "previous_hops": 2
+        }
+      ]
+    }
+  },
+  "timing_summary": {
+    "stations_with_timing_data": 54,
+    "busiest_stations": [
+      {
+        "name": "LINGAMPALLI",
+        "total_services": 108,
+        "first_service": "04:20",
+        "last_service": "23:11",
+        "avg_frequency_minutes": 10.6
+      },
+      {
+        "name": "BEGUMPET",
+        "total_services": 108,
+        "first_service": "04:45",
+        "last_service": "22:49",
+        "avg_frequency_minutes": 10.1
+      },
+      {
+        "name": "NATURE CURE HOSPITAL",
+        "total_services": 108,
+        "first_service": "04:47",
+        "last_service": "22:47",
+        "avg_frequency_minutes": 10.1
+      },
+      {
+        "name": "FATEHNAGAR",
+        "total_services": 108,
+        "first_service": "04:45",
+        "last_service": "22:45",
+        "avg_frequency_minutes": 10.1
+      },
+      {
+        "name": "BHARATNAGAR",
+        "total_services": 108,
+        "first_service": "04:41",
+        "last_service": "22:42",
+        "avg_frequency_minutes": 10.1
+      }
+    ]
+  }
+}

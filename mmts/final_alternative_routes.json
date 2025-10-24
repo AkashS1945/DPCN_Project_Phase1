@@ -1,0 +1,487 @@
+{
+  "top_hubs": [
+    {
+      "rank": 1,
+      "name": "SITAFALMANDI",
+      "betweenness": 0.660377358490566
+    },
+    {
+      "rank": 2,
+      "name": "MALKAJGIRI",
+      "betweenness": 0.5507982583454282
+    },
+    {
+      "rank": 3,
+      "name": "LALAGUDA GATE",
+      "betweenness": 0.4876632801161103
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "hub_name": "SITAFALMANDI",
+      "hub_id": "STPD",
+      "betweenness": 0.660377358490566,
+      "direct_connections": 3,
+      "neighbor_stations": [
+        "ARTS COLLEGE",
+        "SECUNDERABAD",
+        "LALAGUDA GATE"
+      ],
+      "components_after_failure": 3,
+      "component_sizes": [
+        19,
+        22,
+        12
+      ],
+      "alternative_routes_examples": [
+        {
+          "from": "RAMACHANDRAPURAM TS",
+          "to": "MALKAJGIRI",
+          "normal_route": {
+            "path": [
+              "RAMACHANDRAPURAM TS",
+              "BHEL HALT",
+              "TELAPUR",
+              "LINGAMPALLI",
+              "CHANDANAGAR",
+              "HAFIZPETA",
+              "HITECH CITY",
+              "BORABANDA",
+              "BHARATNAGAR",
+              "FATEHNAGAR",
+              "NATURE CURE HOSPITAL",
+              "BEGUMPET",
+              "SANJEEVAIAH PARK",
+              "JAMES STREET",
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "LALAGUDA GATE",
+              "MALKAJGIRI"
+            ],
+            "stops": 18
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "RAMACHANDRAPURAM TS",
+          "to": "MALAKPET",
+          "normal_route": {
+            "path": [
+              "RAMACHANDRAPURAM TS",
+              "BHEL HALT",
+              "TELAPUR",
+              "LINGAMPALLI",
+              "CHANDANAGAR",
+              "HAFIZPETA",
+              "HITECH CITY",
+              "BORABANDA",
+              "BHARATNAGAR",
+              "FATEHNAGAR",
+              "NATURE CURE HOSPITAL",
+              "BEGUMPET",
+              "SANJEEVAIAH PARK",
+              "JAMES STREET",
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "ARTS COLLEGE",
+              "JAMAI OSMANIA",
+              "VIDYA NAGAR",
+              "KACHEGUDA",
+              "MALAKPET"
+            ],
+            "stops": 21
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "RAMACHANDRAPURAM TS",
+          "to": "PEMBARTI",
+          "normal_route": {
+            "path": [
+              "RAMACHANDRAPURAM TS",
+              "BHEL HALT",
+              "TELAPUR",
+              "LINGAMPALLI",
+              "CHANDANAGAR",
+              "HAFIZPETA",
+              "HITECH CITY",
+              "BORABANDA",
+              "BHARATNAGAR",
+              "FATEHNAGAR",
+              "NATURE CURE HOSPITAL",
+              "BEGUMPET",
+              "SANJEEVAIAH PARK",
+              "JAMES STREET",
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "LALAGUDA GATE",
+              "MALKAJGIRI",
+              "CHARLAPALLI",
+              "GHATKESAR",
+              "BIBINAGAR",
+              "BHONGIR",
+              "RAIGIR",
+              "WANGAPALLI",
+              "ALER",
+              "PEMBARTI"
+            ],
+            "stops": 26
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "SECUNDERABAD",
+          "to": "MALAKPET",
+          "normal_route": {
+            "path": [
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "ARTS COLLEGE",
+              "JAMAI OSMANIA",
+              "VIDYA NAGAR",
+              "KACHEGUDA",
+              "MALAKPET"
+            ],
+            "stops": 7
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "SECUNDERABAD",
+          "to": "PEMBARTI",
+          "normal_route": {
+            "path": [
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "LALAGUDA GATE",
+              "MALKAJGIRI",
+              "CHARLAPALLI",
+              "GHATKESAR",
+              "BIBINAGAR",
+              "BHONGIR",
+              "RAIGIR",
+              "WANGAPALLI",
+              "ALER",
+              "PEMBARTI"
+            ],
+            "stops": 12
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        }
+      ]
+    },
+    {
+      "hub_name": "MALKAJGIRI",
+      "hub_id": "MJF",
+      "betweenness": 0.5507982583454282,
+      "direct_connections": 3,
+      "neighbor_stations": [
+        "CHARLAPALLI",
+        "LALAGUDA GATE",
+        "DAYANAND NAGAR"
+      ],
+      "components_after_failure": 3,
+      "component_sizes": [
+        33,
+        9,
+        11
+      ],
+      "alternative_routes_examples": [
+        {
+          "from": "RAMACHANDRAPURAM TS",
+          "to": "PEMBARTI",
+          "normal_route": {
+            "path": [
+              "RAMACHANDRAPURAM TS",
+              "BHEL HALT",
+              "TELAPUR",
+              "LINGAMPALLI",
+              "CHANDANAGAR",
+              "HAFIZPETA",
+              "HITECH CITY",
+              "BORABANDA",
+              "BHARATNAGAR",
+              "FATEHNAGAR",
+              "NATURE CURE HOSPITAL",
+              "BEGUMPET",
+              "SANJEEVAIAH PARK",
+              "JAMES STREET",
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "LALAGUDA GATE",
+              "MALKAJGIRI",
+              "CHARLAPALLI",
+              "GHATKESAR",
+              "BIBINAGAR",
+              "BHONGIR",
+              "RAIGIR",
+              "WANGAPALLI",
+              "ALER",
+              "PEMBARTI"
+            ],
+            "stops": 26
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "SECUNDERABAD",
+          "to": "PEMBARTI",
+          "normal_route": {
+            "path": [
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "LALAGUDA GATE",
+              "MALKAJGIRI",
+              "CHARLAPALLI",
+              "GHATKESAR",
+              "BIBINAGAR",
+              "BHONGIR",
+              "RAIGIR",
+              "WANGAPALLI",
+              "ALER",
+              "PEMBARTI"
+            ],
+            "stops": 12
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "PEMBARTI",
+          "to": "BHARATNAGAR",
+          "normal_route": {
+            "path": [
+              "PEMBARTI",
+              "ALER",
+              "WANGAPALLI",
+              "RAIGIR",
+              "BHONGIR",
+              "BIBINAGAR",
+              "GHATKESAR",
+              "CHARLAPALLI",
+              "MALKAJGIRI",
+              "LALAGUDA GATE",
+              "SITAFALMANDI",
+              "SECUNDERABAD",
+              "JAMES STREET",
+              "SANJEEVAIAH PARK",
+              "BEGUMPET",
+              "NATURE CURE HOSPITAL",
+              "FATEHNAGAR",
+              "BHARATNAGAR"
+            ],
+            "stops": 18
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "PEMBARTI",
+          "to": "HUPPUGUDA",
+          "normal_route": {
+            "path": [
+              "PEMBARTI",
+              "ALER",
+              "WANGAPALLI",
+              "RAIGIR",
+              "BHONGIR",
+              "BIBINAGAR",
+              "GHATKESAR",
+              "CHARLAPALLI",
+              "MALKAJGIRI",
+              "LALAGUDA GATE",
+              "SITAFALMANDI",
+              "ARTS COLLEGE",
+              "JAMAI OSMANIA",
+              "VIDYA NAGAR",
+              "KACHEGUDA",
+              "MALAKPET",
+              "DABIRPURA",
+              "YAKUTPURA",
+              "HUPPUGUDA"
+            ],
+            "stops": 19
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "PEMBARTI",
+          "to": "ARTS COLLEGE",
+          "normal_route": {
+            "path": [
+              "PEMBARTI",
+              "ALER",
+              "WANGAPALLI",
+              "RAIGIR",
+              "BHONGIR",
+              "BIBINAGAR",
+              "GHATKESAR",
+              "CHARLAPALLI",
+              "MALKAJGIRI",
+              "LALAGUDA GATE",
+              "SITAFALMANDI",
+              "ARTS COLLEGE"
+            ],
+            "stops": 12
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        }
+      ]
+    },
+    {
+      "hub_name": "LALAGUDA GATE",
+      "hub_id": "LGDH",
+      "betweenness": 0.4876632801161103,
+      "direct_connections": 2,
+      "neighbor_stations": [
+        "MALKAJGIRI",
+        "SITAFALMANDI"
+      ],
+      "components_after_failure": 2,
+      "component_sizes": [
+        32,
+        21
+      ],
+      "alternative_routes_examples": [
+        {
+          "from": "RAMACHANDRAPURAM TS",
+          "to": "MALKAJGIRI",
+          "normal_route": {
+            "path": [
+              "RAMACHANDRAPURAM TS",
+              "BHEL HALT",
+              "TELAPUR",
+              "LINGAMPALLI",
+              "CHANDANAGAR",
+              "HAFIZPETA",
+              "HITECH CITY",
+              "BORABANDA",
+              "BHARATNAGAR",
+              "FATEHNAGAR",
+              "NATURE CURE HOSPITAL",
+              "BEGUMPET",
+              "SANJEEVAIAH PARK",
+              "JAMES STREET",
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "LALAGUDA GATE",
+              "MALKAJGIRI"
+            ],
+            "stops": 18
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "RAMACHANDRAPURAM TS",
+          "to": "PEMBARTI",
+          "normal_route": {
+            "path": [
+              "RAMACHANDRAPURAM TS",
+              "BHEL HALT",
+              "TELAPUR",
+              "LINGAMPALLI",
+              "CHANDANAGAR",
+              "HAFIZPETA",
+              "HITECH CITY",
+              "BORABANDA",
+              "BHARATNAGAR",
+              "FATEHNAGAR",
+              "NATURE CURE HOSPITAL",
+              "BEGUMPET",
+              "SANJEEVAIAH PARK",
+              "JAMES STREET",
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "LALAGUDA GATE",
+              "MALKAJGIRI",
+              "CHARLAPALLI",
+              "GHATKESAR",
+              "BIBINAGAR",
+              "BHONGIR",
+              "RAIGIR",
+              "WANGAPALLI",
+              "ALER",
+              "PEMBARTI"
+            ],
+            "stops": 26
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "SECUNDERABAD",
+          "to": "PEMBARTI",
+          "normal_route": {
+            "path": [
+              "SECUNDERABAD",
+              "SITAFALMANDI",
+              "LALAGUDA GATE",
+              "MALKAJGIRI",
+              "CHARLAPALLI",
+              "GHATKESAR",
+              "BIBINAGAR",
+              "BHONGIR",
+              "RAIGIR",
+              "WANGAPALLI",
+              "ALER",
+              "PEMBARTI"
+            ],
+            "stops": 12
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "MALKAJGIRI",
+          "to": "LAKDIKAPUL",
+          "normal_route": {
+            "path": [
+              "MALKAJGIRI",
+              "LALAGUDA GATE",
+              "SITAFALMANDI",
+              "SECUNDERABAD",
+              "JAMES STREET",
+              "SANJEEVAIAH PARK",
+              "NECKLACE ROAD",
+              "KHAIRATABAD",
+              "LAKDIKAPUL"
+            ],
+            "stops": 9
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        },
+        {
+          "from": "MALKAJGIRI",
+          "to": "BHARATNAGAR",
+          "normal_route": {
+            "path": [
+              "MALKAJGIRI",
+              "LALAGUDA GATE",
+              "SITAFALMANDI",
+              "SECUNDERABAD",
+              "JAMES STREET",
+              "SANJEEVAIAH PARK",
+              "BEGUMPET",
+              "NATURE CURE HOSPITAL",
+              "FATEHNAGAR",
+              "BHARATNAGAR"
+            ],
+            "stops": 10
+          },
+          "alternative_route": null,
+          "status": "NO ALTERNATIVE - Service disrupted"
+        }
+      ]
+    }
+  ]
+}

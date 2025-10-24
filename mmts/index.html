@@ -1,0 +1,705 @@
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MMTS Network Analysis | Comprehensive Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {                                                                                                                                                                                                                                  
+            --primary-red: #E31E24;
+            --primary-blue: #007ABB;
+            --primary-green: #009846;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light-bg);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #16213e 100%);
+            color: var(--text-light);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .route-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            background: var(--primary-green);
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .map-button {
+            display: inline-block;
+            padding: 15px 35px;
+            margin: 20px 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .map-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        .map-button::before {
+            content: "🗺️ ";
+            font-size: 1.2em;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: var(--primary-blue);
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .metric-card:hover { transform: translateY(-5px); }
+        
+        .metric-card h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .metric-card p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .timing-table, .alt-routes-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        
+        .timing-table th,
+        .timing-table td,
+        .alt-routes-table th,
+        .alt-routes-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .timing-table th,
+        .alt-routes-table th {
+            background: var(--dark-bg);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .timing-table tr:hover,
+        .alt-routes-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .critical {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+        
+        .moderate {
+            color: #ff9800;
+            font-weight: bold;
+        }
+        
+        .low {
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+        
+        .key-findings {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .key-findings h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .key-findings ul {
+            list-style-position: inside;
+            color: #856404;
+        }
+        
+        .key-findings li {
+            margin: 10px 0;
+            padding-left: 10px;
+        }
+        
+        .alt-route-section {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-red);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .alt-route-section h4 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .warning-box {
+            background: #ffebee;
+            border-left: 5px solid var(--primary-red);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box h3 {
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+        
+        .footer {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🚉 MMTS Network Analysis</h1>
+        <p>Comprehensive Analysis: Network Structure, Station Timings, Critical Hubs & Alternative Routes</p>
+        <div class="route-badge">Multi-Modal Transport System</div>
+        <div style="margin-top: 30px;">
+            <a href="analysis_output/visualizations/mmts_network_map.html" target="_blank" class="map-button">
+                View Interactive Network Map
+            </a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Network Overview -->
+        <div class="section">
+            <h2>📊 Network Overview</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>54</h3>
+                    <p>MMTS Stations</p>
+                </div>
+                <div class="metric-card">
+                    <h3>54</h3>
+                    <p>Connections</p>
+                </div>
+                <div class="metric-card">
+                    <h3>142</h3>
+                    <p>Total Routes</p>
+                </div>
+                <div class="metric-card">
+                    <h3>2,354</h3>
+                    <p>Daily Services</p>
+                </div>
+            </div>
+            
+            <div class="key-findings">
+                <h3>🔍 Key Findings</h3>
+                <ul>
+                    <li><strong>Network Structure:</strong> Linear suburban rail network with 54 stations</li>
+                    <li><strong>Critical Hub:</strong> SITAFALMANDI is the most important interchange (0.6604 centrality)</li>
+                    <li><strong>Service Hours:</strong> 04:10 (first service) to 24:10 (last service)</li>
+                    <li><strong>Major Risk:</strong> NO alternative paths when critical hubs fail</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Station Importance & Timing Analysis -->
+        <div class="section">
+            <h2>⏰ Critical Stations - Importance & Timing Analysis</h2>
+            <p>Analysis of the most important stations based on network centrality, service frequency, and operational hours.</p>
+            
+            <table class="timing-table">
+                <thead>
+                    <tr>
+                        <th>Station</th>
+                        <th>Daily Services</th>
+                        <th>First Service</th>
+                        <th>Last Service</th>
+                        <th>Avg Frequency</th>
+                        <th>Peak Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>SITAFALMANDI</strong></td>
+                        <td>80</td>
+                        <td>04:14</td>
+                        <td>24:05</td>
+                        <td>15.1 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 16 services, Evening: 17 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MALKAJGIRI</strong></td>
+                        <td>7</td>
+                        <td>08:19</td>
+                        <td>19:21</td>
+                        <td>110.2 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 1 services, Evening: 2 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>LALAGUDA GATE</strong></td>
+                        <td>7</td>
+                        <td>08:22</td>
+                        <td>19:25</td>
+                        <td>110.3 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 1 services, Evening: 2 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SECUNDERABAD</strong></td>
+                        <td>75</td>
+                        <td>04:10</td>
+                        <td>24:10</td>
+                        <td>16.2 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 16 services, Evening: 15 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>JAMES STREET</strong></td>
+                        <td>68</td>
+                        <td>04:53</td>
+                        <td>22:54</td>
+                        <td>16.1 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 16 services, Evening: 15 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SANJEEVAIAH PARK</strong></td>
+                        <td>68</td>
+                        <td>04:52</td>
+                        <td>22:52</td>
+                        <td>16.1 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 15 services, Evening: 15 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>BEGUMPET</strong></td>
+                        <td>108</td>
+                        <td>04:45</td>
+                        <td>22:49</td>
+                        <td>10.1 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 26 services, Evening: 25 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARTS COLLEGE</strong></td>
+                        <td>80</td>
+                        <td>04:16</td>
+                        <td>24:03</td>
+                        <td>15.0 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 16 services, Evening: 17 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>NATURE CURE HOSPITAL</strong></td>
+                        <td>108</td>
+                        <td>04:47</td>
+                        <td>22:47</td>
+                        <td>10.1 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 26 services, Evening: 25 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>JAMAI OSMANIA</strong></td>
+                        <td>80</td>
+                        <td>04:18</td>
+                        <td>24:01</td>
+                        <td>15.0 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 16 services, Evening: 17 services</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="key-findings">
+                <h3>📈 Service Patterns</h3>
+                <ul>
+                    <li><strong>SITAFALMANDI:</strong> 80 services/day, avg 15.1 min frequency - Main interchange hub</li>
+                    <li><strong>BEGUMPET:</strong> 108 services/day, avg 10.1 min frequency - Busiest station</li>
+                    <li><strong>SECUNDERABAD:</strong> 75 services/day, operates 04:10-24:10 - Extended hours</li>
+                    <li><strong>Peak Hours:</strong> Morning (6-10 AM) and Evening (5-9 PM) see 15-26 services</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Network Visualizations -->
+        <div class="section">
+            <h2>📊 Network Visualizations</h2>
+            <p>Visual analysis of the MMTS network structure, centrality measures, and resilience characteristics.</p>
+            
+            <div style="margin-bottom: 40px;">
+                <h3>🗺️ Network Graph Structure</h3>
+                <p>Interactive visualization showing the complete MMTS network with stations sized by degree centrality (left) and betweenness centrality (right):</p>
+                <img src="analysis_output/visualizations/mmts_network_graph.png" alt="MMTS Network Graph" style="width: 100%; max-width: 1200px; border: 1px solid #ddd; border-radius: 8px; margin: 20px 0;">
+                <p style="font-size: 0.9em; color: #666;">Larger nodes indicate higher centrality - these are the critical interchange stations.</p>
+            </div>
+            
+            <div style="margin-bottom: 40px;">
+                <h3>📈 Centrality Analysis</h3>
+                <p>Comparative analysis of top 10 stations across all four centrality measures:</p>
+                <img src="analysis_output/visualizations/mmts_centrality_analysis.png" alt="Centrality Analysis" style="width: 100%; max-width: 1200px; border: 1px solid #ddd; border-radius: 8px; margin: 20px 0;">
+                <div class="key-findings">
+                    <h4>Key Insights:</h4>
+                    <ul>
+                        <li><strong>Degree Centrality:</strong> SITAFALMANDI leads with most direct connections</li>
+                        <li><strong>Betweenness Centrality:</strong> Shows which stations control information/passenger flow</li>
+                        <li><strong>Closeness Centrality:</strong> Identifies stations with shortest average paths to all others</li>
+                        <li><strong>Eigenvector Centrality:</strong> Reveals stations connected to other important stations</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 40px;">
+                <h3>📊 Network Statistics Dashboard</h3>
+                <p>Comprehensive statistical overview of network metrics and distribution:</p>
+                <img src="analysis_output/visualizations/mmts_network_statistics.png" alt="Network Statistics" style="width: 100%; max-width: 1200px; border: 1px solid #ddd; border-radius: 8px; margin: 20px 0;">
+                <p style="font-size: 0.9em; color: #666;">Network diameter, average path length, clustering coefficient, and centrality distributions.</p>
+            </div>
+            
+            <div style="margin-bottom: 40px;">
+                <h3>🛡️ Resilience Analysis</h3>
+                <p>Impact analysis showing network vulnerability when critical hubs fail:</p>
+                
+                <table class="alt-routes-table" style="margin: 20px 0;">
+                    <thead>
+                        <tr>
+                            <th>Hub Station</th>
+                            <th>Edges Lost</th>
+                            <th>Network Efficiency Loss (%)</th>
+                            <th>Impact Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>SITAFALMANDI</strong></td>
+                            <td>3 connections</td>
+                            <td><span style="color: #e74c3c; font-weight: bold;">59.26%</span></td>
+                            <td><span style="background-color: #e74c3c; color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold;">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>LALAGUDA GATE</strong></td>
+                            <td>2 connections</td>
+                            <td><span style="color: #e67e22; font-weight: bold;">40.74%</span></td>
+                            <td><span style="background-color: #e67e22; color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold;">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MALKAJGIRI</strong></td>
+                            <td>3 connections</td>
+                            <td><span style="color: #e67e22; font-weight: bold;">38.89%</span></td>
+                            <td><span style="background-color: #e67e22; color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold;">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>SECUNDERABAD</strong></td>
+                            <td>2 connections</td>
+                            <td><span style="color: #f39c12; font-weight: bold;">35.19%</span></td>
+                            <td><span style="background-color: #f39c12; color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold;">MODERATE</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>JAMES STREET</strong></td>
+                            <td>2 connections</td>
+                            <td><span style="color: #f39c12; font-weight: bold;">33.33%</span></td>
+                            <td><span style="background-color: #f39c12; color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold;">MODERATE</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="warning-box" style="margin-top: 20px;">
+                    <h4>⚠️ Critical Vulnerability</h4>
+                    <p>The resilience analysis reveals that removing any major hub creates isolated network components. This indicates a <strong>linear topology with minimal redundancy</strong>.</p>
+                    <ul style="margin-top: 10px; line-height: 1.8;">
+                        <li><strong>SITAFALMANDI</strong> failure causes <strong>59.26% efficiency loss</strong> - highest impact station</li>
+                        <li><strong>Top 3 hubs</strong> (SITAFALMANDI, LALAGUDA GATE, MALKAJGIRI) each cause >38% network degradation</li>
+                        <li>Removing any hub disconnects the network into <strong>2-3 isolated segments</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Alternative Routes Analysis -->
+        <div class="section">
+            <h2>🛤️ Alternative Routes When Major Hubs Fail (Top 3 Critical Hubs)</h2>
+            <p>Critical analysis: What happens when the 3 most important interchange stations become unavailable? Can passengers still reach their destinations?</p>
+            
+            <div class="warning-box">
+                <h3>⚠️ CRITICAL FINDING: Linear Network with Severe Vulnerabilities</h3>
+                <p>The MMTS network has a <strong>predominantly linear structure</strong>. When critical hubs fail, the network breaks into multiple disconnected components, making many station pairs completely unreachable.</p>
+            </div>
+            
+        <div class="alt-route-section">
+            <h4 class="critical">🚫 SITAFALMANDI Failure Scenario</h4>
+            <p><strong>Impact:</strong> Network breaks into 3 disconnected components</p>
+            <p><strong>Component sizes:</strong> 19, 22, 12 stations</p>
+            <p><strong>Direct connections affected:</strong> 3 stations (ARTS COLLEGE, SECUNDERABAD, LALAGUDA GATE)</p>
+
+            <div class="warning-box">
+                <h5>⚠️ NO Alternatives - Complete Service Disruption</h5>
+            </div>
+            <table class="alt-routes-table">
+                <thead>
+                    <tr>
+                        <th>From → To</th>
+                        <th>Normal Route</th>
+                        <th>Alternative Route (if hub fails)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RAMACHANDRAPURAM TS</strong> → <strong>MALKAJGIRI</strong></td>
+                        <td>RAMACHANDRAPURAM TS → BHEL HALT → TELAPUR → ... → LALAGUDA GATE → MALKAJGIRI <span style="color: #666;">(18 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RAMACHANDRAPURAM TS</strong> → <strong>MALAKPET</strong></td>
+                        <td>RAMACHANDRAPURAM TS → BHEL HALT → TELAPUR → ... → KACHEGUDA → MALAKPET <span style="color: #666;">(21 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SECUNDERABAD</strong> → <strong>MALAKPET</strong></td>
+                        <td>SECUNDERABAD → SITAFALMANDI → ARTS COLLEGE → ... → KACHEGUDA → MALAKPET <span style="color: #666;">(7 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SECUNDERABAD</strong> → <strong>PEMBARTI</strong></td>
+                        <td>SECUNDERABAD → SITAFALMANDI → LALAGUDA GATE → ... → ALER → PEMBARTI <span style="color: #666;">(12 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alt-route-section">
+            <h4 class="critical">🚫 MALKAJGIRI Failure Scenario</h4>
+            <p><strong>Impact:</strong> Network breaks into 3 disconnected components</p>
+            <p><strong>Component sizes:</strong> 33, 9, 11 stations</p>
+            <p><strong>Direct connections affected:</strong> 3 stations (CHARLAPALLI, LALAGUDA GATE, DAYANAND NAGAR)</p>
+
+            <div class="warning-box">
+                <h5>⚠️ NO Alternatives - Complete Service Disruption</h5>
+            </div>
+            <table class="alt-routes-table">
+                <thead>
+                    <tr>
+                        <th>From → To</th>
+                        <th>Normal Route</th>
+                        <th>Alternative Route (if hub fails)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RAMACHANDRAPURAM TS</strong> → <strong>PEMBARTI</strong></td>
+                        <td>RAMACHANDRAPURAM TS → BHEL HALT → TELAPUR → ... → ALER → PEMBARTI <span style="color: #666;">(26 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SECUNDERABAD</strong> → <strong>PEMBARTI</strong></td>
+                        <td>SECUNDERABAD → SITAFALMANDI → LALAGUDA GATE → ... → ALER → PEMBARTI <span style="color: #666;">(12 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PEMBARTI</strong> → <strong>BHARATNAGAR</strong></td>
+                        <td>PEMBARTI → ALER → WANGAPALLI → ... → FATEHNAGAR → BHARATNAGAR <span style="color: #666;">(18 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PEMBARTI</strong> → <strong>ARTS COLLEGE</strong></td>
+                        <td>PEMBARTI → ALER → WANGAPALLI → ... → SITAFALMANDI → ARTS COLLEGE <span style="color: #666;">(12 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alt-route-section">
+            <h4 class="critical">🚫 LALAGUDA GATE Failure Scenario</h4>
+            <p><strong>Impact:</strong> Network breaks into 2 disconnected components</p>
+            <p><strong>Component sizes:</strong> 32, 21 stations</p>
+            <p><strong>Direct connections affected:</strong> 2 stations (MALKAJGIRI, SITAFALMANDI)</p>
+
+            <div class="warning-box">
+                <h5>⚠️ NO Alternatives - Complete Service Disruption</h5>
+            </div>
+            <table class="alt-routes-table">
+                <thead>
+                    <tr>
+                        <th>From → To</th>
+                        <th>Normal Route</th>
+                        <th>Alternative Route (if hub fails)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RAMACHANDRAPURAM TS</strong> → <strong>MALKAJGIRI</strong></td>
+                        <td>RAMACHANDRAPURAM TS → BHEL HALT → TELAPUR → ... → LALAGUDA GATE → MALKAJGIRI <span style="color: #666;">(18 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SECUNDERABAD</strong> → <strong>PEMBARTI</strong></td>
+                        <td>SECUNDERABAD → SITAFALMANDI → LALAGUDA GATE → ... → ALER → PEMBARTI <span style="color: #666;">(12 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MALKAJGIRI</strong> → <strong>LAKDIKAPUL</strong></td>
+                        <td>MALKAJGIRI → LALAGUDA GATE → SITAFALMANDI → ... → KHAIRATABAD → LAKDIKAPUL <span style="color: #666;">(9 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MALKAJGIRI</strong> → <strong>BHARATNAGAR</strong></td>
+                        <td>MALKAJGIRI → LALAGUDA GATE → SITAFALMANDI → ... → FATEHNAGAR → BHARATNAGAR <span style="color: #666;">(10 stops)</span></td>
+                        <td>NONE - Service disrupted </td>
+                        <td style="color: #dc3545; font-weight: bold;">NO ALTERNATIVE - Service disrupted</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+            
+            <div class="key-findings">
+                <h3>🚨 Major Vulnerabilities - Top 3 Hubs</h3>
+                <ul>
+                    <li><strong>SITAFALMANDI (Rank #1):</strong> Most critical hub - Failure creates 3 disconnected segments affecting 19, 22, and 12 stations each</li>
+                    <li><strong>MALKAJGIRI (Rank #2):</strong> Second most critical - Failure isolates 3 network segments (33, 9, and 11 stations)</li>
+                    <li><strong>LALAGUDA GATE (Rank #3):</strong> Third most critical - Failure splits network into 2 major components (32 and 21 stations)</li>
+                    <li><strong>Severe Service Disruption:</strong> When these critical hubs fail, passengers from disconnected network segments cannot reach their destinations via rail</li>
+                    <li><strong>Limited Redundancy:</strong> Network has minimal alternative paths - only one small loop exists (Begumpet-Necklace Road-Sanjeevaiah Park), rest of network is linear</li>
+                    <li><strong>Critical Recommendation:</strong> Establish emergency shuttle bus services, alternative transport coordination, and priority repair protocols for these 3 critical hubs</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Busiest Stations -->
+        <div class="section">
+            <h2>🏆 Top 5 Busiest Stations by Service Frequency</h2>
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <h3>#1</h3>
+                    <p><strong>LINGAMPALLI</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">108 services/day</p>
+                    <p style="font-size: 0.8em;">04:20 - 23:11</p>
+                    <p style="font-size: 0.8em;">Every 10.6 min</p>
+                </div>
+                <div class="metric-card">
+                    <h3>#2</h3>
+                    <p><strong>BEGUMPET</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">108 services/day</p>
+                    <p style="font-size: 0.8em;">04:45 - 22:49</p>
+                    <p style="font-size: 0.8em;">Every 10.1 min</p>
+                </div>
+                <div class="metric-card">
+                    <h3>#3</h3>
+                    <p><strong>NATURE CURE HOSPITAL</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">108 services/day</p>
+                    <p style="font-size: 0.8em;">04:47 - 22:47</p>
+                    <p style="font-size: 0.8em;">Every 10.1 min</p>
+                </div>
+                <div class="metric-card">
+                    <h3>#4</h3>
+                    <p><strong>FATEHNAGAR</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">108 services/day</p>
+                    <p style="font-size: 0.8em;">04:45 - 22:45</p>
+                    <p style="font-size: 0.8em;">Every 10.1 min</p>
+                </div>
+                <div class="metric-card">
+                    <h3>#5</h3>
+                    <p><strong>BHARATNAGAR</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">108 services/day</p>
+                    <p style="font-size: 0.8em;">04:41 - 22:42</p>
+                    <p style="font-size: 0.8em;">Every 10.1 min</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><strong>MMTS Comprehensive Network Analysis</strong></p>
+        <p>Project P14 - DPCN Course</p>
+        <p style="margin-top: 15px;">Analysis Date: {datetime.now().strftime('%B %Y')}</p>
+        <p style="margin-top: 10px;"><em>Data Source: MMTS GTFS Feed | Enhanced Analysis: NetworkX, Python</em></p>
+    </div>
+</body>
+</html>

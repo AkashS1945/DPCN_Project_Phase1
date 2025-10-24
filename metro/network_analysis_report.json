@@ -1,0 +1,99 @@
+{
+  "analysis_date": "2025-10-18 16:57:22",
+  "dataset": "Hyderabad Metro Rail GTFS",
+  "routes": [
+    {
+      "route_short_name": "C1_RED",
+      "route_long_name": "Miyapur - LB Nagar - Miyapur - C1"
+    },
+    {
+      "route_short_name": "C2_GREEN",
+      "route_long_name": "JBS Parade Ground - MG Bus Station - JBS Parade Ground - C2"
+    },
+    {
+      "route_short_name": "C3_BLUE",
+      "route_long_name": "Nagole - Raidurg - Nagole - C3"
+    }
+  ],
+  "network_overview": {
+    "stations": 57,
+    "connections": 50,
+    "density": 0.0313,
+    "avg_shortest_path_min": 16.94,
+    "diameter": 26,
+    "avg_clustering": 0.0
+  },
+  "top_hubs": {
+    "by_degree": [
+      [
+        "Ameerpet",
+        0.0714
+      ],
+      [
+        "Mahatma Gandhi Bus Station",
+        0.0536
+      ],
+      [
+        "JNTU College",
+        0.0357
+      ],
+      [
+        "KPHB Colony",
+        0.0357
+      ],
+      [
+        "Kukatpally",
+        0.0357
+      ]
+    ],
+    "by_betweenness": [
+      [
+        "Ameerpet",
+        0.263
+      ],
+      [
+        "Mahatma Gandhi Bus Station",
+        0.2039
+      ],
+      [
+        "S. R. Nagar",
+        0.1812
+      ],
+      [
+        "Panjagutta",
+        0.1701
+      ],
+      [
+        "Erra Manzil",
+        0.1688
+      ]
+    ]
+  },
+  "resilience": {
+    "Ameerpet": {
+      "edges_lost": 4,
+      "efficiency_loss_pct": 50.88,
+      "path_increase_pct": 0
+    },
+    "Secunderabad West": {
+      "edges_lost": 2,
+      "efficiency_loss_pct": 29.82,
+      "path_increase_pct": 0
+    },
+    "JBS Parade Ground": {
+      "edges_lost": 0,
+      "efficiency_loss_pct": 28.07,
+      "path_increase_pct": 0
+    },
+    "Secunderabad East": {
+      "edges_lost": 0,
+      "efficiency_loss_pct": 28.07,
+      "path_increase_pct": 0
+    },
+    "Parade Ground": {
+      "edges_lost": 2,
+      "efficiency_loss_pct": 29.82,
+      "path_increase_pct": 0
+    }
+  }
+}

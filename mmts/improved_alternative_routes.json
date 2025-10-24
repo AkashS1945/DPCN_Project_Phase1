@@ -1,0 +1,62 @@
+{
+  "top_hubs": [
+    {
+      "rank": 1,
+      "hub_id": "STPD",
+      "hub_name": "SITAFALMANDI",
+      "importance_score": 0.32364544445565535
+    },
+    {
+      "rank": 2,
+      "hub_id": "MJF",
+      "hub_name": "MALKAJGIRI",
+      "importance_score": 0.27745195056515815
+    },
+    {
+      "rank": 3,
+      "hub_id": "LGDH",
+      "hub_name": "LALAGUDA GATE",
+      "importance_score": 0.24779231676342528
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "hub_name": "SITAFALMANDI",
+      "hub_id": "STPD",
+      "neighbors": [
+        "ARTS COLLEGE",
+        "SECUNDERABAD",
+        "LALAGUDA GATE"
+      ],
+      "num_neighbors": 3,
+      "alternative_routes": {},
+      "has_alternatives": false,
+      "total_alternative_pairs": 0
+    },
+    {
+      "hub_name": "MALKAJGIRI",
+      "hub_id": "MJF",
+      "neighbors": [
+        "CHARLAPALLI",
+        "LALAGUDA GATE",
+        "DAYANAND NAGAR"
+      ],
+      "num_neighbors": 3,
+      "alternative_routes": {},
+      "has_alternatives": false,
+      "total_alternative_pairs": 0
+    },
+    {
+      "hub_name": "LALAGUDA GATE",
+      "hub_id": "LGDH",
+      "neighbors": [
+        "MALKAJGIRI",
+        "SITAFALMANDI"
+      ],
+      "num_neighbors": 2,
+      "alternative_routes": {},
+      "has_alternatives": false,
+      "total_alternative_pairs": 0
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "analysis_date": "2025-10-24 21:43:48",
+  "dataset": "MMTS (Multi-Modal Transport System) Hyderabad GTFS",
+  "routes": {
+    "num_routes": 142,
+    "total_trips": 142,
+    "destinations": [
+      "HYB-LPI",
+      "LPI-HYB",
+      "FM-LPI",
+      "LPI-FM",
+      "FM-SC",
+      "SC-FM",
+      "LPI-SC",
+      "SC-HYB",
+      "FM-HYB",
+      "HYB-FM",
+      "BHONGIR-FM MEMU",
+      "FM-JANGAON  MEMU TRAIN",
+      "JANGOAN-FM MEMU TRAIN",
+      "BMO-FM DEMU",
+      "SC-UR DEMU",
+      "FM-UR DEMU",
+      "UR-FM DEMU",
+      "UR-SC DEMU",
+      "MED-FM DEMU",
+      "FM-MED DEMU"
+    ]
+  },
+  "network_overview": {
+    "stations": 54,
+    "connections": 54,
+    "density": 0.0377,
+    "avg_shortest_path": 11.27,
+    "diameter": 28,
+    "radius": 14,
+    "avg_clustering": 0.0185,
+    "num_components": 1
+  },
+  "top_hubs": {
+    "by_degree": [
+      [
+        "BEGUMPET",
+        0.0566
+      ],
+      [
+        "MALKAJGIRI",
+        0.0566
+      ],
+      [
+        "SITAFALMANDI",
+        0.0566
+      ],
+      [
+        "NECKLACE ROAD",
+        0.0566
+      ],
+      [
+        "SANJEEVAIAH PARK",
+        0.0566
+      ]
+    ],
+    "by_betweenness": [
+      [
+        "SITAFALMANDI",
+        0.6604
+      ],
+      [
+        "MALKAJGIRI",
+        0.5508
+      ],
+      [
+        "LALAGUDA GATE",
+        0.4877
+      ],
+      [
+        "SECUNDERABAD",
+        0.4572
+      ],
+      [
+        "JAMES STREET",
+        0.4441
+      ]
+    ]
+  },
+  "resilience": {
+    "SITAFALMANDI": {
+      "edges_lost": 3,
+      "efficiency_loss_pct": 59.26,
+      "path_increase_pct": -35.78
+    },
+    "MALKAJGIRI": {
+      "edges_lost": 3,
+      "efficiency_loss_pct": 38.89,
+      "path_increase_pct": -16.99
+    },
+    "LALAGUDA GATE": {
+      "edges_lost": 2,
+      "efficiency_loss_pct": 40.74,
+      "path_increase_pct": -16.14
+    },
+    "SECUNDERABAD": {
+      "edges_lost": 2,
+      "efficiency_loss_pct": 35.19,
+      "path_increase_pct": -14.2
+    },
+    "JAMES STREET": {
+      "edges_lost": 2,
+      "efficiency_loss_pct": 33.33,
+      "path_increase_pct": -15.2
+    }
+  }
+}

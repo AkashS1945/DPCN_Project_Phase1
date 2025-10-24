@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyderabad Metro Network Analysis | Urban Mobility Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-red: #E31E24;
+            --primary-blue: #007ABB;
+            --primary-green: #009846;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light-bg);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #16213e 100%);
+            color: var(--text-light);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .metro-lines {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .line-badge {
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .line-red { background: var(--primary-red); color: white; }
+        .line-blue { background: var(--primary-blue); color: white; }
+        .line-green { background: var(--primary-green); color: white; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: var(--primary-blue);
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .metric-card h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .metric-card p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .visualization {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .visualization img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .visualization h3 {
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .key-findings {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .key-findings h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .key-findings ul {
+            list-style-position: inside;
+            color: #856404;
+        }
+        
+        .key-findings li {
+            margin: 10px 0;
+            padding-left: 10px;
+        }
+        
+        .resilience-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        
+        .resilience-table th,
+        .resilience-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .resilience-table th {
+            background: var(--dark-bg);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .resilience-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .critical {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+        
+        .moderate {
+            color: #ff9800;
+            font-weight: bold;
+        }
+        
+        .interactive-btn {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+        
+        .interactive-btn:hover {
+            background: var(--primary-red);
+            transform: scale(1.05);
+        }
+        
+        .footer {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .footer a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .metro-lines {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🚇 Hyderabad Metro Network Analysis</h1>
+        <p>A comprehensive study of urban transport efficiency, bottlenecks, and resilience using network science and graph theory</p>
+        <div class="metro-lines">
+            <span class="line-badge line-red">Red Line (C1)</span>
+            <span class="line-badge line-blue">Blue Line (C3)</span>
+            <span class="line-badge line-green">Green Line (C2)</span>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Network Overview Section -->
+        <div class="section">
+            <h2>📊 Network Overview</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>57</h3>
+                    <p>Metro Stations</p>
+                </div>
+                <div class="metric-card">
+                    <h3>50</h3>
+                    <p>Connections</p>
+                </div>
+                <div class="metric-card">
+                    <h3>16.94</h3>
+                    <p>Avg. Travel Time (min)</p>
+                </div>
+                <div class="metric-card">
+                    <h3>3</h3>
+                    <p>Metro Lines</p>
+                </div>
+            </div>
+            
+            <div class="key-findings">
+                <h3>🔍 Key Findings</h3>
+                <ul>
+                    <li><strong>Network Structure:</strong> Hyderabad Metro consists of 3 major lines (Red, Blue, Green) serving 57 stations with 50 inter-station connections</li>
+                    <li><strong>Average Travel Time:</strong> 16.94 minutes between any two connected stations, indicating efficient urban coverage</li>
+                    <li><strong>Network Density:</strong> 0.0315, showing a well-distributed but sparse network suitable for expansion</li>
+                    <li><strong>Critical Hubs:</strong> Ameerpet, MG Bus Station, and S.R. Nagar identified as most important transfer points</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Network Visualization Section -->
+        <div class="section">
+            <h2>🗺️ Interactive Network Map</h2>
+            <p style="margin-bottom: 20px;">Explore the Hyderabad Metro network with interactive visualization. Larger nodes represent more important stations (high betweenness centrality). Colors indicate different metro lines.</p>
+            <div style="text-align: center;">
+                <a href="visualizations/metro_network_map.html" class="interactive-btn" target="_blank">
+                    🗺️ Open Interactive Map
+                </a>
+            </div>
+            
+            <div class="visualization">
+                <h3>Network Graph by Centrality</h3>
+                <img src="visualizations/network_graph.png" alt="Metro Network Graph">
+                <p style="margin-top: 15px;"><em>Left: Degree Centrality | Right: Betweenness Centrality</em></p>
+            </div>
+        </div>
+        
+        <!-- Centrality Analysis Section -->
+        <div class="section">
+            <h2>🎯 Station Importance Analysis</h2>
+            <p>Using network centrality measures to identify the most critical stations in the metro network.</p>
+            
+            <div class="visualization">
+                <img src="visualizations/centrality_analysis.png" alt="Centrality Analysis">
+            </div>
+            
+            <div class="key-findings">
+                <h3>Top Critical Hubs</h3>
+                <ul>
+                    <li><strong>Ameerpet:</strong> Betweenness centrality of 0.2630 - Major transfer point connecting Red and Blue lines</li>
+                    <li><strong>Mahatma Gandhi Bus Station:</strong> 0.2039 - Key interchange for Green line passengers</li>
+                    <li><strong>S. R. Nagar:</strong> 0.1812 - Important intermediate hub on Red line</li>
+                </ul>
+            </div>
+        </div>
+        
+        
+        
+        <!-- Busiest Stations -->
+        <div class="section">
+            <h2>🏆 Top 5 Busiest Stations by Service Frequency</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>#1</h3>
+                    <p><strong>Ameerpet</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">2292 services/day</p>
+                    <p style="font-size: 0.8em;">06:00 - 24:13</p>
+                    <p style="font-size: 0.8em;">Every 0.5 min</p>
+                </div>
+                <div class="metric-card">
+                    <h3>#2</h3>
+                    <p><strong>Mahatma Gandhi Bus Station</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">1667 services/day</p>
+                    <p style="font-size: 0.8em;">06:00 - 24:19</p>
+                    <p style="font-size: 0.8em;">Every 0.7 min</p>
+                </div>
+                <div class="metric-card">
+                    <h3>#3</h3>
+                    <p><strong>Parade Ground</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">1629 services/day</p>
+                    <p style="font-size: 0.8em;">06:00 - 24:16</p>
+                    <p style="font-size: 0.8em;">Every 0.7 min</p>
+                </div>
+                <div class="metric-card">
+                    <h3>#4</h3>
+                    <p><strong>Dilsukh Nagar</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">1156 services/day</p>
+                    <p style="font-size: 0.8em;">06:01 - 24:27</p>
+                    <p style="font-size: 0.8em;">Every 1.0 min</p>
+                </div>
+                <div class="metric-card">
+                    <h3>#5</h3>
+                    <p><strong>Chaitanyapuri</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">1156 services/day</p>
+                    <p style="font-size: 0.8em;">06:02 - 24:29</p>
+                    <p style="font-size: 0.8em;">Every 1.0 min</p>
+                </div>
+            </div>
+        </div>
+
+        
+        
+        <!-- Critical Stations - Timing Analysis -->
+        <div class="section">
+            <h2>⏰ Critical Stations - Importance & Timing Analysis</h2>
+            <p>Analysis of the most important stations based on network centrality, service frequency, and operational hours.</p>
+            
+            <table class="resilience-table">
+                <thead>
+                    <tr>
+                        <th>Station</th>
+                        <th>Daily Services</th>
+                        <th>First Service</th>
+                        <th>Last Service</th>
+                        <th>Avg Frequency</th>
+                        <th>Peak Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ameerpet</strong></td>
+                        <td>2292</td>
+                        <td>06:00</td>
+                        <td>24:13</td>
+                        <td>0.5 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 451 services, Evening: 615 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mahatma Gandhi Bus Station</strong></td>
+                        <td>1667</td>
+                        <td>06:00</td>
+                        <td>24:19</td>
+                        <td>0.7 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 335 services, Evening: 430 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>S. R. Nagar</strong></td>
+                        <td>1156</td>
+                        <td>06:01</td>
+                        <td>24:16</td>
+                        <td>0.9 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 222 services, Evening: 306 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Panjagutta</strong></td>
+                        <td>1154</td>
+                        <td>06:00</td>
+                        <td>24:12</td>
+                        <td>0.9 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 221 services, Evening: 310 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Erra Manzil</strong></td>
+                        <td>1156</td>
+                        <td>06:01</td>
+                        <td>24:10</td>
+                        <td>0.9 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 222 services, Evening: 309 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ESI Hospital</strong></td>
+                        <td>1156</td>
+                        <td>06:02</td>
+                        <td>24:17</td>
+                        <td>0.9 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 221 services, Evening: 309 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Khairatabad</strong></td>
+                        <td>1156</td>
+                        <td>06:03</td>
+                        <td>24:09</td>
+                        <td>0.9 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 222 services, Evening: 311 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lakdi-ka-pul</strong></td>
+                        <td>1156</td>
+                        <td>06:01</td>
+                        <td>24:11</td>
+                        <td>0.9 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 223 services, Evening: 310 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Assembly</strong></td>
+                        <td>1153</td>
+                        <td>06:07</td>
+                        <td>24:13</td>
+                        <td>0.9 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 219 services, Evening: 311 services</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nampally</strong></td>
+                        <td>1153</td>
+                        <td>06:07</td>
+                        <td>24:15</td>
+                        <td>0.9 min</td>
+                        <td><span style="font-size: 0.9em">Morning: 219 services, Evening: 312 services</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="key-findings">
+                <h3>📈 Service Patterns</h3>
+                <ul>
+                    <li><strong>Ameerpet:</strong> 570 services/day, avg 1.9 min frequency - Major interchange hub</li>
+                    <li><strong>Raidurg:</strong> 1036 services/day, avg 1.0 min frequency - Busiest station</li>
+                    <li><strong>Nagole:</strong> 635 services/day, operates 06:00-23:44 - Major terminal</li>
+                    <li><strong>Peak Hours:</strong> Morning (6-10 AM) and Evening (5-9 PM) see 80-192 services</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Resilience Analysis Section -->
+        <div class="section">
+            <h2>🛡️ Network Resilience Analysis</h2>
+            <p>What happens when a major hub fails? Analysis of network robustness under station closure scenarios.</p>
+            
+            <div class="visualization">
+                <img src="visualizations/resilience_analysis.png" alt="Resilience Analysis">
+            </div>
+            
+            <h3 style="margin: 30px 0 20px 0; color: var(--primary-blue);">Impact Assessment</h3>
+            <table class="resilience-table">
+                <thead>
+                    <tr>
+                        <th>Station</th>
+                        <th>Edges Lost</th>
+                        <th>Network Efficiency Loss</th>
+                        <th>Impact Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ameerpet</td>
+                        <td>4</td>
+                        <td class="critical">50.9%</td>
+                        <td class="critical">CRITICAL</td>
+                    </tr>
+                    <tr>
+                        <td>Secunderabad West</td>
+                        <td>2</td>
+                        <td class="moderate">29.8%</td>
+                        <td class="moderate">MODERATE</td>
+                    </tr>
+                    <tr>
+                        <td>Parade Ground</td>
+                        <td>2</td>
+                        <td class="moderate">29.8%</td>
+                        <td class="moderate">MODERATE</td>
+                    </tr>
+                    <tr>
+                        <td>JBS Parade Ground</td>
+                        <td>0</td>
+                        <td class="moderate">28.1%</td>
+                        <td class="moderate">MODERATE</td>
+                    </tr>
+                    <tr>
+                        <td>Secunderabad East</td>
+                        <td>0</td>
+                        <td class="moderate">28.1%</td>
+                        <td class="moderate">MODERATE</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="key-findings">
+                <h3>⚠️ Critical Insights</h3>
+                <ul>
+                    <li><strong>Ameerpet is the Single Point of Failure:</strong> Closure results in 50.9% network efficiency loss and 4 connection disruptions</li>
+                    <li><strong>Redundancy Needed:</strong> No alternative routes exist for Red-Blue line interchange, making Ameerpet irreplaceable</li>
+                    <li><strong>Recommendation:</strong> Develop alternate interchange stations or emergency shuttle services</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Network Statistics Section -->
+        <div class="section">
+            <h2>📈 Network Statistics</h2>
+            <div class="visualization">
+                <img src="visualizations/network_statistics.png" alt="Network Statistics">
+            </div>
+        </div>
+        
+        <!-- Recommendations Section -->
+        <div class="section">
+            <h2>💡 Recommendations</h2>
+            <div style="background: #e3f2fd; padding: 25px; border-radius: 10px; border-left: 5px solid var(--primary-blue);">
+                <h3 style="color: var(--primary-blue); margin-bottom: 20px;">Strategic Improvements</h3>
+                <ol style="line-height: 2; color: var(--text-dark);">
+                    <li><strong>Add Redundant Interchange:</strong> Create alternative Red-Blue line connection to reduce Ameerpet dependency</li>
+                    <li><strong>Optimize Feeder Routes:</strong> Integrate bus services at peripheral stations (Miyapur, Nagole, LB Nagar)</li>
+                    <li><strong>Emergency Protocols:</strong> Develop shuttle bus contingency plans for major hub failures</li>
+                    <li><strong>Network Expansion:</strong> Priority corridors to improve connectivity and reduce average path length</li>
+                    <li><strong>Real-time Monitoring:</strong> Implement predictive analytics for proactive maintenance at critical stations</li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- Download Section -->
+        <div class="section" style="text-align: center;">
+            <h2>📥 Download Resources</h2>
+            <p style="margin-bottom: 30px;">Access complete analysis reports and datasets</p>
+            <a href="network_analysis_report.json" class="interactive-btn" download>📄 JSON Report</a>
+            <a href="visualizations/metro_network_map.html" class="interactive-btn" target="_blank">🗺️ Interactive Map</a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Hyderabad Urban Mobility & Public Transport Networks</strong></p>
+        <p>Project P14 - DPCN Course</p>
+        <p style="margin-top: 15px;">Analysis Date: October 2025</p>
+        <p style="margin-top: 10px;"><em>Data Source: HMRL GTFS Feed | Analysis Framework: NetworkX, Python</em></p>
+    </div>
+</body>
+</html>

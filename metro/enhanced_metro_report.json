@@ -1,0 +1,161 @@
+{
+  "analysis_date": "2025-10-24 23:03:34",
+  "dataset": "Hyderabad Metro - Enhanced Analysis",
+  "network_overview": {
+    "stations": 57,
+    "connections": 50,
+    "density": 0.0313
+  },
+  "top_critical_hubs": [
+    {
+      "stop_id": "AME",
+      "name": "Ameerpet",
+      "betweenness_centrality": 0.2705,
+      "degree_centrality": 0.0714,
+      "total_services": 2292,
+      "first_service": "06:00",
+      "last_service": "24:13",
+      "avg_frequency_minutes": 0.5,
+      "peak_hours": "Morning: 451 services, Evening: 615 services"
+    },
+    {
+      "stop_id": "MGB",
+      "name": "Mahatma Gandhi Bus Station",
+      "betweenness_centrality": 0.1942,
+      "degree_centrality": 0.0536,
+      "total_services": 1667,
+      "first_service": "06:00",
+      "last_service": "24:19",
+      "avg_frequency_minutes": 0.7,
+      "peak_hours": "Morning: 335 services, Evening: 430 services"
+    },
+    {
+      "stop_id": "SRN",
+      "name": "S. R. Nagar",
+      "betweenness_centrality": 0.1812,
+      "degree_centrality": 0.0357,
+      "total_services": 1156,
+      "first_service": "06:01",
+      "last_service": "24:16",
+      "avg_frequency_minutes": 0.9,
+      "peak_hours": "Morning: 222 services, Evening: 306 services"
+    },
+    {
+      "stop_id": "PUN",
+      "name": "Panjagutta",
+      "betweenness_centrality": 0.1724,
+      "degree_centrality": 0.0357,
+      "total_services": 1154,
+      "first_service": "06:00",
+      "last_service": "24:12",
+      "avg_frequency_minutes": 0.9,
+      "peak_hours": "Morning: 221 services, Evening: 310 services"
+    },
+    {
+      "stop_id": "IRM",
+      "name": "Erra Manzil",
+      "betweenness_centrality": 0.1692,
+      "degree_centrality": 0.0357,
+      "total_services": 1156,
+      "first_service": "06:01",
+      "last_service": "24:10",
+      "avg_frequency_minutes": 0.9,
+      "peak_hours": "Morning: 222 services, Evening: 309 services"
+    },
+    {
+      "stop_id": "ESI",
+      "name": "ESI Hospital",
+      "betweenness_centrality": 0.1662,
+      "degree_centrality": 0.0357,
+      "total_services": 1156,
+      "first_service": "06:02",
+      "last_service": "24:17",
+      "avg_frequency_minutes": 0.9,
+      "peak_hours": "Morning: 221 services, Evening: 309 services"
+    },
+    {
+      "stop_id": "KHA",
+      "name": "Khairatabad",
+      "betweenness_centrality": 0.1659,
+      "degree_centrality": 0.0357,
+      "total_services": 1156,
+      "first_service": "06:03",
+      "last_service": "24:09",
+      "avg_frequency_minutes": 0.9,
+      "peak_hours": "Morning: 222 services, Evening: 311 services"
+    },
+    {
+      "stop_id": "LKP",
+      "name": "Lakdi-ka-pul",
+      "betweenness_centrality": 0.1627,
+      "degree_centrality": 0.0357,
+      "total_services": 1156,
+      "first_service": "06:01",
+      "last_service": "24:11",
+      "avg_frequency_minutes": 0.9,
+      "peak_hours": "Morning: 223 services, Evening: 310 services"
+    },
+    {
+      "stop_id": "ASM",
+      "name": "Assembly",
+      "betweenness_centrality": 0.1594,
+      "degree_centrality": 0.0357,
+      "total_services": 1153,
+      "first_service": "06:07",
+      "last_service": "24:13",
+      "avg_frequency_minutes": 0.9,
+      "peak_hours": "Morning: 219 services, Evening: 311 services"
+    },
+    {
+      "stop_id": "NAM",
+      "name": "Nampally",
+      "betweenness_centrality": 0.1562,
+      "degree_centrality": 0.0357,
+      "total_services": 1153,
+      "first_service": "06:07",
+      "last_service": "24:15",
+      "avg_frequency_minutes": 0.9,
+      "peak_hours": "Morning: 219 services, Evening: 312 services"
+    }
+  ],
+  "timing_summary": {
+    "stations_with_timing_data": 53,
+    "busiest_stations": [
+      {
+        "name": "Ameerpet",
+        "total_services": 2292,
+        "first_service": "06:00",
+        "last_service": "24:13",
+        "avg_frequency_minutes": 0.5
+      },
+      {
+        "name": "Mahatma Gandhi Bus Station",
+        "total_services": 1667,
+        "first_service": "06:00",
+        "last_service": "24:19",
+        "avg_frequency_minutes": 0.7
+      },
+      {
+        "name": "Parade Ground",
+        "total_services": 1629,
+        "first_service": "06:00",
+        "last_service": "24:16",
+        "avg_frequency_minutes": 0.7
+      },
+      {
+        "name": "Dilsukh Nagar",
+        "total_services": 1156,
+        "first_service": "06:01",
+        "last_service": "24:27",
+        "avg_frequency_minutes": 1.0
+      },
+      {
+        "name": "Chaitanyapuri",
+        "total_services": 1156,
+        "first_service": "06:02",
+        "last_service": "24:29",
+        "avg_frequency_minutes": 1.0
+      }
+    ]
+  }
+}

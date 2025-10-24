@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5312eb4665fe3ce71dcbb1396da6b2c2 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="position: fixed; 
+                    top: 10px; left: 50px; width: 400px; height: 90px; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:14px; padding: 10px; border-radius: 5px;">
+            <h3 style="margin: 0; color: #2c3e50;">🚇 MMTS Network Map</h3>
+            <p style="margin: 5px 0; font-size: 12px;">
+                <strong>54</strong> stations | <strong>142</strong> routes
+            </p>
+            <p style="margin: 5px 0; font-size: 11px; color: #7f8c8d;">
+                Circle size = Service frequency | Click stations for details
+            </p>
+        </div>
+        
+    
+        <div style="position: fixed; 
+                    bottom: 50px; right: 50px; width: 180px; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:12px; padding: 10px; border-radius: 5px;">
+            <h4 style="margin: 0 0 10px 0;">Service Frequency</h4>
+            <p style="margin: 5px 0;"><span style="color: #e74c3c;">●</span> Very Busy (100+ services)</p>
+            <p style="margin: 5px 0;"><span style="color: #e67e22;">●</span> Busy (70-99 services)</p>
+            <p style="margin: 5px 0;"><span style="color: #f39c12;">●</span> Moderate (40-69 services)</p>
+            <p style="margin: 5px 0;"><span style="color: #3498db;">●</span> Low (&lt;40 services)</p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_5312eb4665fe3ce71dcbb1396da6b2c2" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5312eb4665fe3ce71dcbb1396da6b2c2 = L.map(
+                "map_5312eb4665fe3ce71dcbb1396da6b2c2",
+                {
+                    center: [17.464347646296297, 78.53550204259257],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_98bf77cf5fb64ab21f954d6bb8f6239b = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_98bf77cf5fb64ab21f954d6bb8f6239b.addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_aa27d1edd6b6e0ff2841aafaf76b9861 = L.polyline(
+                [[17.39245, 78.46759], [17.403717999999998, 78.463197]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_1ad502e4a7e03562651dc0899bd972b9 = L.polyline(
+                [[17.403717999999998, 78.463197], [17.41298, 78.46106]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_840abd720581021b80b14f4553fec631 = L.polyline(
+                [[17.41298, 78.46106], [17.423578, 78.463111]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_32a66793e8241896b69a828862759e10 = L.polyline(
+                [[17.423578, 78.463111], [17.43868, 78.45817]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_22d87a2f8ccbbe92c19875c2a5698973 = L.polyline(
+                [[17.43868, 78.45817], [17.44572, 78.45221]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_864fb09510bf8f416790f56b2e6dcb73 = L.polyline(
+                [[17.44572, 78.45221], [17.45588, 78.45008]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_4f6ce3feeb4d271b59dc32b5cef1d551 = L.polyline(
+                [[17.45588, 78.45008], [17.46256, 78.43016]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_476f19bdc51b74bcb5afc05b0d93a581 = L.polyline(
+                [[17.46256, 78.43016], [17.45918, 78.40782]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_29eef1a81fe704e664810a612962187c = L.polyline(
+                [[17.45918, 78.40782], [17.46978, 78.38524100000002]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_7ba32a86d41c44f95fa10c1f0f3cac21 = L.polyline(
+                [[17.46978, 78.38524100000002], [17.482695, 78.363075]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_c40c99a707d48e69c32c979cb49108ed = L.polyline(
+                [[17.482695, 78.363075], [17.48738, 78.33271]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_e8aa3c5aa8c0862a50d059481a4ba960 = L.polyline(
+                [[17.48738, 78.33271], [17.483083999999998, 78.31698399999998]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_800cfd701d8ddd612970627c6542c4e3 = L.polyline(
+                [[17.511305, 78.28248], [17.502301, 78.282051]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_9ff46c1baf0334a9a5598a770da68eb3 = L.polyline(
+                [[17.502301, 78.282051], [17.474877, 78.284883]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_6e18980bec0f0f62476966ed42de2f8f = L.polyline(
+                [[17.474877, 78.284883], [17.483083999999998, 78.31698399999998]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_e00da37c927da022ea8113fc43d59989 = L.polyline(
+                [[17.33272, 78.47516], [17.34132, 78.48244]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_33e707a31be10b446d80d13d54f3e3b2 = L.polyline(
+                [[17.34132, 78.48244], [17.36001, 78.49207]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_9a6c191f556e008c0e2996104f7b5d70 = L.polyline(
+                [[17.36001, 78.49207], [17.36659, 78.49037]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_5a8e6be3b00f4db64dedc00c8687eb47 = L.polyline(
+                [[17.36659, 78.49037], [17.37664, 78.4948]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_1a1708aea96a24b0afce7f8fff10fd44 = L.polyline(
+                [[17.37664, 78.4948], [17.389651, 78.49984599999998]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_97dc94cb88d37c4a2e1e0b4b8a68bcbe = L.polyline(
+                [[17.389651, 78.49984599999998], [17.40218, 78.51121]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_c92ecae666237d2041a1ac77e61107ce = L.polyline(
+                [[17.40218, 78.51121], [17.4116, 78.51839]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_325bac445ca33d190f3d6f3225171c5c = L.polyline(
+                [[17.4116, 78.51839], [17.41846, 78.519995]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_ee8115fe63dda62feda9ce56703a909a = L.polyline(
+                [[17.41846, 78.519995], [17.42839, 78.51961]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_7b11d57a333667eca3ad264af3bb8362 = L.polyline(
+                [[17.42839, 78.51961], [17.43374, 78.50158]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_50394252c15182490a7d3221a0d55cd1 = L.polyline(
+                [[17.43374, 78.50158], [17.43287, 78.48722]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_1bb0f88557b4ba6d09872237dab34d6f = L.polyline(
+                [[17.43287, 78.48722], [17.43561, 78.47672]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var poly_line_e32787da13b676af58d206c4e1d67e30 = L.polyline(
+                [[17.43561, 78.47672], [17.43868, 78.45817]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var circle_marker_fe9e3a07b6c958f141b643eedb2eef94 = L.circleMarker(
+                [17.511305, 78.28248],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_2b9ac2612daf72793d0c71c342b67583 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_58bb86e72a003e1176d99a06619cf3b8 = $(`<div id="html_58bb86e72a003e1176d99a06619cf3b8" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">RAMACHANDRAPURAM TS</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>RCPT</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.5113, 78.2825</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_2b9ac2612daf72793d0c71c342b67583.setContent(html_58bb86e72a003e1176d99a06619cf3b8);
+            
+        
+
+        circle_marker_fe9e3a07b6c958f141b643eedb2eef94.bindPopup(popup_2b9ac2612daf72793d0c71c342b67583)
+        ;
+
+        
+    
+    
+            var circle_marker_d4dcdf0c4c9791403870205f54aa8b39 = L.circleMarker(
+                [17.502301, 78.282051],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_24d3ab711155b3bccebc51e25210ef74 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4bdd303c654f6682deaf757694ea5f73 = $(`<div id="html_4bdd303c654f6682deaf757694ea5f73" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">BHEL HALT</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>BHEL</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.5023, 78.2821</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_24d3ab711155b3bccebc51e25210ef74.setContent(html_4bdd303c654f6682deaf757694ea5f73);
+            
+        
+
+        circle_marker_d4dcdf0c4c9791403870205f54aa8b39.bindPopup(popup_24d3ab711155b3bccebc51e25210ef74)
+        ;
+
+        
+    
+    
+            var circle_marker_25277e9c05b29b553c820ab1adc205d7 = L.circleMarker(
+                [17.474877, 78.284883],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_44e2ca5430e40b2b4dacef81f8e5197f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_889f9ec8215e988ea28788c08b98b46d = $(`<div id="html_889f9ec8215e988ea28788c08b98b46d" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">TELAPUR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>TLPR</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4749, 78.2849</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_44e2ca5430e40b2b4dacef81f8e5197f.setContent(html_889f9ec8215e988ea28788c08b98b46d);
+            
+        
+
+        circle_marker_25277e9c05b29b553c820ab1adc205d7.bindPopup(popup_44e2ca5430e40b2b4dacef81f8e5197f)
+        ;
+
+        
+    
+    
+            var circle_marker_c803de253d9d883f426afec93bd09006 = L.circleMarker(
+                [17.483083999999998, 78.31698399999998],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_dd76576b9654b79ad6b0d3f3d9880883 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fcdcec795f0eafab2635ccd1812f2227 = $(`<div id="html_fcdcec795f0eafab2635ccd1812f2227" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">LINGAMPALLI</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>108</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>LPI</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4831, 78.3170</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_dd76576b9654b79ad6b0d3f3d9880883.setContent(html_fcdcec795f0eafab2635ccd1812f2227);
+            
+        
+
+        circle_marker_c803de253d9d883f426afec93bd09006.bindPopup(popup_dd76576b9654b79ad6b0d3f3d9880883)
+        ;
+
+        
+    
+    
+            var marker_ff468370d86acdc0fb8f4c04337c407b = L.marker(
+                [17.483083999999998, 78.31698399999998],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_cf0b6206086b8918f5ab00a89930f658 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            LINGAMPALLI\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_ff468370d86acdc0fb8f4c04337c407b.setIcon(div_icon_cf0b6206086b8918f5ab00a89930f658);
+            
+    
+            var circle_marker_7ecbdaaabf0a13d7c41e862cf0c4aae9 = L.circleMarker(
+                [17.43868, 78.45817],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_dd137539cafc1c3c8e360121dc002972 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a0f94e1b7b2b41587602f4e9f945665c = $(`<div id="html_a0f94e1b7b2b41587602f4e9f945665c" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">BEGUMPET</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>108</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>BMT</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4387, 78.4582</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_dd137539cafc1c3c8e360121dc002972.setContent(html_a0f94e1b7b2b41587602f4e9f945665c);
+            
+        
+
+        circle_marker_7ecbdaaabf0a13d7c41e862cf0c4aae9.bindPopup(popup_dd137539cafc1c3c8e360121dc002972)
+        ;
+
+        
+    
+    
+            var marker_23eae28317d804f2bc004a73a9c66ae8 = L.marker(
+                [17.43868, 78.45817],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_9738eb06458a60fffb4da8f9bf1318fd = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            BEGUMPET\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_23eae28317d804f2bc004a73a9c66ae8.setIcon(div_icon_9738eb06458a60fffb4da8f9bf1318fd);
+            
+    
+            var circle_marker_48f39ba7ebc439aaa3301ba079f9b721 = L.circleMarker(
+                [17.43374, 78.50158],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.944444444444445, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_fd33211c35022e23e65009b730b0d6b6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_704527cefe9ca3be3dbe42e8de4719dc = $(`<div id="html_704527cefe9ca3be3dbe42e8de4719dc" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">SECUNDERABAD</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>75</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>SC</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4337, 78.5016</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_fd33211c35022e23e65009b730b0d6b6.setContent(html_704527cefe9ca3be3dbe42e8de4719dc);
+            
+        
+
+        circle_marker_48f39ba7ebc439aaa3301ba079f9b721.bindPopup(popup_fd33211c35022e23e65009b730b0d6b6)
+        ;
+
+        
+    
+    
+            var marker_bf24d5d7e2bc21d55a642cb22a8a11e0 = L.marker(
+                [17.43374, 78.50158],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_971fdd4b9465ee6b9931f0933b866564 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            SECUNDERABAD\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_bf24d5d7e2bc21d55a642cb22a8a11e0.setIcon(div_icon_971fdd4b9465ee6b9931f0933b866564);
+            
+    
+            var circle_marker_3900f5d609b0ccdc224cfb7ae3e29b07 = L.circleMarker(
+                [17.724815, 79.154434],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.185185185185185, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_7fce0ae6a30417e331f6f298cc126692 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_cb5a3966f97a7e3fcb7615102c94b237 = $(`<div id="html_cb5a3966f97a7e3fcb7615102c94b237" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">JANGAON</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>2</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>ZN</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.7248, 79.1544</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_7fce0ae6a30417e331f6f298cc126692.setContent(html_cb5a3966f97a7e3fcb7615102c94b237);
+            
+        
+
+        circle_marker_3900f5d609b0ccdc224cfb7ae3e29b07.bindPopup(popup_7fce0ae6a30417e331f6f298cc126692)
+        ;
+
+        
+    
+    
+            var circle_marker_cb1f1c645824e8390d3168cb98725037 = L.circleMarker(
+                [17.525056, 78.89883],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_8df03a781c44bf3fb60b7b9a826745cd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e0f18b4bf3396ec4c012b86efb728bf4 = $(`<div id="html_e0f18b4bf3396ec4c012b86efb728bf4" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">BHONGIR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>BG</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.5251, 78.8988</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_8df03a781c44bf3fb60b7b9a826745cd.setContent(html_e0f18b4bf3396ec4c012b86efb728bf4);
+            
+        
+
+        circle_marker_cb1f1c645824e8390d3168cb98725037.bindPopup(popup_8df03a781c44bf3fb60b7b9a826745cd)
+        ;
+
+        
+    
+    
+            var circle_marker_ca19e3e5426179814d587533c429853a = L.circleMarker(
+                [17.39245, 78.46759],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_e8e775d34953eefac7dcf08423d01f75 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_674e88ebedcfbac24cd00bff3001ec5d = $(`<div id="html_674e88ebedcfbac24cd00bff3001ec5d" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">HYDERABAD</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>58</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>HYB</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.3925, 78.4676</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_e8e775d34953eefac7dcf08423d01f75.setContent(html_674e88ebedcfbac24cd00bff3001ec5d);
+            
+        
+
+        circle_marker_ca19e3e5426179814d587533c429853a.bindPopup(popup_e8e775d34953eefac7dcf08423d01f75)
+        ;
+
+        
+    
+    
+            var circle_marker_f5db8958f2f0302c61a13371b9104a79 = L.circleMarker(
+                [17.389651, 78.49984599999998],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.407407407407407, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_c3069116792c557cead77bab0be854dc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_03096d11410f9bc61c8fa37a89a48467 = $(`<div id="html_03096d11410f9bc61c8fa37a89a48467" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">KACHEGUDA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>80</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>KCG</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.3897, 78.4998</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_c3069116792c557cead77bab0be854dc.setContent(html_03096d11410f9bc61c8fa37a89a48467);
+            
+        
+
+        circle_marker_f5db8958f2f0302c61a13371b9104a79.bindPopup(popup_c3069116792c557cead77bab0be854dc)
+        ;
+
+        
+    
+    
+            var marker_fb2f06cf4cdf08965e0e7376bd1a6ea3 = L.marker(
+                [17.389651, 78.49984599999998],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_780ae599b41b18153863afcb58abb18a = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            KACHEGUDA\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_fb2f06cf4cdf08965e0e7376bd1a6ea3.setIcon(div_icon_780ae599b41b18153863afcb58abb18a);
+            
+    
+            var circle_marker_7720c5c8761e041388eff98eb354134d = L.circleMarker(
+                [17.448022, 78.529236],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.648148148148148, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_899cd690899cedddc452369bdb19c07a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_339079773bc3f7723c9db20dd3560a88 = $(`<div id="html_339079773bc3f7723c9db20dd3560a88" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">MALKAJGIRI</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>7</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>MJF</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4480, 78.5292</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_899cd690899cedddc452369bdb19c07a.setContent(html_339079773bc3f7723c9db20dd3560a88);
+            
+        
+
+        circle_marker_7720c5c8761e041388eff98eb354134d.bindPopup(popup_899cd690899cedddc452369bdb19c07a)
+        ;
+
+        
+    
+    
+            var circle_marker_b6c455a09f657c40ed29cfeffcff2982 = L.circleMarker(
+                [17.6454853, 79.0478714],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.185185185185185, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_fd7796775ece5afd0c5f5ea068581f44 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1177cfa61682b23bbd24c984f80dad6e = $(`<div id="html_1177cfa61682b23bbd24c984f80dad6e" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">ALER</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>2</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>ALER</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.6455, 79.0479</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_fd7796775ece5afd0c5f5ea068581f44.setContent(html_1177cfa61682b23bbd24c984f80dad6e);
+            
+        
+
+        circle_marker_b6c455a09f657c40ed29cfeffcff2982.bindPopup(popup_fd7796775ece5afd0c5f5ea068581f44)
+        ;
+
+        
+    
+    
+            var circle_marker_b11a4fa060636334e25e2b33225a59a9 = L.circleMarker(
+                [17.470681, 78.794525],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_c463ca01be644e4103e8582d2f7d31aa = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3ea14792c8f792f3658cdac8b5eabac4 = $(`<div id="html_3ea14792c8f792f3658cdac8b5eabac4" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">BIBINAGAR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>BN</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4707, 78.7945</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_c463ca01be644e4103e8582d2f7d31aa.setContent(html_3ea14792c8f792f3658cdac8b5eabac4);
+            
+        
+
+        circle_marker_b11a4fa060636334e25e2b33225a59a9.bindPopup(popup_c463ca01be644e4103e8582d2f7d31aa)
+        ;
+
+        
+    
+    
+            var circle_marker_c68626a8e80f6a20011da0e55160c920 = L.circleMarker(
+                [17.263162, 78.393373],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.296296296296296, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_e634df688f3a99efd07615f04f860fdc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_77b2c4ed94131752c3c6b5a40179a3cc = $(`<div id="html_77b2c4ed94131752c3c6b5a40179a3cc" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">UMDANAGAR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>14</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>UR</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.2632, 78.3934</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_e634df688f3a99efd07615f04f860fdc.setContent(html_77b2c4ed94131752c3c6b5a40179a3cc);
+            
+        
+
+        circle_marker_c68626a8e80f6a20011da0e55160c920.bindPopup(popup_e634df688f3a99efd07615f04f860fdc)
+        ;
+
+        
+    
+    
+            var circle_marker_8abd67ad11f4d4e9aa74d0a6797ae2bc = L.circleMarker(
+                [17.63995, 78.47528],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_711724b5bcbf00f37aef9b8301a00d32 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5e82e13ad46033b34e8e2b183a7a5050 = $(`<div id="html_5e82e13ad46033b34e8e2b183a7a5050" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">MEDCHAL</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>MED</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.6399, 78.4753</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_711724b5bcbf00f37aef9b8301a00d32.setContent(html_5e82e13ad46033b34e8e2b183a7a5050);
+            
+        
+
+        circle_marker_8abd67ad11f4d4e9aa74d0a6797ae2bc.bindPopup(popup_711724b5bcbf00f37aef9b8301a00d32)
+        ;
+
+        
+    
+    
+            var circle_marker_317630ac506f76d228cfad6a0275dc77 = L.circleMarker(
+                [17.37664, 78.4948],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.407407407407407, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_e833dc0574c0f04129383c20fb0b7ed2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5ffbfaad136d347c13dd714ebca74415 = $(`<div id="html_5ffbfaad136d347c13dd714ebca74415" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">MALAKPET</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>80</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>MXT</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.3766, 78.4948</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_e833dc0574c0f04129383c20fb0b7ed2.setContent(html_5ffbfaad136d347c13dd714ebca74415);
+            
+        
+
+        circle_marker_317630ac506f76d228cfad6a0275dc77.bindPopup(popup_e833dc0574c0f04129383c20fb0b7ed2)
+        ;
+
+        
+    
+    
+            var marker_77b2d0f81e034ac87ebc057864de81f5 = L.marker(
+                [17.37664, 78.4948],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_bf1e8123360963341d2b89ab5a8c45a7 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            MALAKPET\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_77b2d0f81e034ac87ebc057864de81f5.setIcon(div_icon_bf1e8123360963341d2b89ab5a8c45a7);
+            
+    
+            var circle_marker_9eb82c63435977efb14f4deb7941f30a = L.circleMarker(
+                [17.33272, 78.47516],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.425925925925926, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_a3986176240775f001410f256e5a7db0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_413f6d166d30cd3c5a42e0736f6dea06 = $(`<div id="html_413f6d166d30cd3c5a42e0736f6dea06" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">FALAKNUMA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>91</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>FM</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.3327, 78.4752</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_a3986176240775f001410f256e5a7db0.setContent(html_413f6d166d30cd3c5a42e0736f6dea06);
+            
+        
+
+        circle_marker_9eb82c63435977efb14f4deb7941f30a.bindPopup(popup_a3986176240775f001410f256e5a7db0)
+        ;
+
+        
+    
+    
+            var marker_b27b514cc2a95a289fdcb3342b1bb237 = L.marker(
+                [17.33272, 78.47516],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_acb1e55412c07184ceb727a24926a608 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            FALAKNUMA\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_b27b514cc2a95a289fdcb3342b1bb237.setIcon(div_icon_acb1e55412c07184ceb727a24926a608);
+            
+    
+            var circle_marker_4f25d58009ad3467a7cd4c8c2b0a9bca = L.circleMarker(
+                [17.3098373, 78.4249782],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.296296296296296, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_adb3853d018c55442d13fc0a40e54383 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7ad1ec8836cb9de91cadefe7036cc9b1 = $(`<div id="html_7ad1ec8836cb9de91cadefe7036cc9b1" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">BUDVEL</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>14</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>BDVL</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.3098, 78.4250</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_adb3853d018c55442d13fc0a40e54383.setContent(html_7ad1ec8836cb9de91cadefe7036cc9b1);
+            
+        
+
+        circle_marker_4f25d58009ad3467a7cd4c8c2b0a9bca.bindPopup(popup_adb3853d018c55442d13fc0a40e54383)
+        ;
+
+        
+    
+    
+            var circle_marker_d43eb8a547f38477cdcc92f908ec3576 = L.circleMarker(
+                [17.5332793, 78.5151467],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_cdadef432d0340324a332ff4145d8e49 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d6f9fbcb43bad70169bd2b96d1da42d0 = $(`<div id="html_d6f9fbcb43bad70169bd2b96d1da42d0" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">BOLARUM</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>4</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>BMO</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.5333, 78.5151</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_cdadef432d0340324a332ff4145d8e49.setContent(html_d6f9fbcb43bad70169bd2b96d1da42d0);
+            
+        
+
+        circle_marker_d43eb8a547f38477cdcc92f908ec3576.bindPopup(popup_cdadef432d0340324a332ff4145d8e49)
+        ;
+
+        
+    
+    
+            var circle_marker_0086492d956ebd9cd148771f6389267c = L.circleMarker(
+                [17.458072, 78.60601899999997],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_300e0305115038d77f8edf4cc789317b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2b2c83a4e2dd90065facf638078ed36b = $(`<div id="html_2b2c83a4e2dd90065facf638078ed36b" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">CHARLAPALLI</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>CHZ</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4581, 78.6060</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_300e0305115038d77f8edf4cc789317b.setContent(html_2b2c83a4e2dd90065facf638078ed36b);
+            
+        
+
+        circle_marker_0086492d956ebd9cd148771f6389267c.bindPopup(popup_300e0305115038d77f8edf4cc789317b)
+        ;
+
+        
+    
+    
+            var circle_marker_f5593252db711270b2c42c73755309aa = L.circleMarker(
+                [17.691945999999994, 79.11581],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.185185185185185, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_7a219fe0bac6831c55c1077947df55e0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_25924ae8dabe8075b677d1845cc073b4 = $(`<div id="html_25924ae8dabe8075b677d1845cc073b4" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">PEMBARTI</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>2</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>PBP</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.6919, 79.1158</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_7a219fe0bac6831c55c1077947df55e0.setContent(html_25924ae8dabe8075b677d1845cc073b4);
+            
+        
+
+        circle_marker_f5593252db711270b2c42c73755309aa.bindPopup(popup_7a219fe0bac6831c55c1077947df55e0)
+        ;
+
+        
+    
+    
+            var circle_marker_27ad910687175840b764b7da595786d7 = L.circleMarker(
+                [17.551081, 78.941402],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.185185185185185, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_26157d570be8172617aa8e3e22bedf5a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_02fa3b941770826066c0c2ed71d461d5 = $(`<div id="html_02fa3b941770826066c0c2ed71d461d5" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">RAIGIR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>2</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>RAG</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.5511, 78.9414</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_26157d570be8172617aa8e3e22bedf5a.setContent(html_02fa3b941770826066c0c2ed71d461d5);
+            
+        
+
+        circle_marker_27ad910687175840b764b7da595786d7.bindPopup(popup_26157d570be8172617aa8e3e22bedf5a)
+        ;
+
+        
+    
+    
+            var circle_marker_a64fa58c9c76028310efc9ec4840a57a = L.circleMarker(
+                [17.453016, 78.678117],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_ac2c7f140c0648d5d4a707b5b3557700 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0e24a95263a635c3309cf48c6ae7c8f1 = $(`<div id="html_0e24a95263a635c3309cf48c6ae7c8f1" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">GHATKESAR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>GT</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4530, 78.6781</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_ac2c7f140c0648d5d4a707b5b3557700.setContent(html_0e24a95263a635c3309cf48c6ae7c8f1);
+            
+        
+
+        circle_marker_a64fa58c9c76028310efc9ec4840a57a.bindPopup(popup_ac2c7f140c0648d5d4a707b5b3557700)
+        ;
+
+        
+    
+    
+            var circle_marker_5f106bed989a694225e81354e8a09f32 = L.circleMarker(
+                [17.42839, 78.51961],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.407407407407407, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_a25c51b2b49eefbf74467e0fc1c9f1c6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_62ccc37eb14832fd19b1478fc8bb83c4 = $(`<div id="html_62ccc37eb14832fd19b1478fc8bb83c4" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">SITAFALMANDI</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>80</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>STPD</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4284, 78.5196</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_a25c51b2b49eefbf74467e0fc1c9f1c6.setContent(html_62ccc37eb14832fd19b1478fc8bb83c4);
+            
+        
+
+        circle_marker_5f106bed989a694225e81354e8a09f32.bindPopup(popup_a25c51b2b49eefbf74467e0fc1c9f1c6)
+        ;
+
+        
+    
+    
+            var marker_4dd71d644043dc82f6fe107e46059e3c = L.marker(
+                [17.42839, 78.51961],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_8df56dd58b69a0372f9ad4ea121a8858 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            SITAFALMANDI\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_4dd71d644043dc82f6fe107e46059e3c.setIcon(div_icon_8df56dd58b69a0372f9ad4ea121a8858);
+            
+    
+            var circle_marker_16283d0b0669d33ba29736ea489f28d1 = L.circleMarker(
+                [17.61075, 78.46827],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_e714aca76c24b5a4abc45306ee2c3d22 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fc64e9cce2d449e7106c654578225087 = $(`<div id="html_fc64e9cce2d449e7106c654578225087" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">GOWDAVALLI</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>GWV</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.6107, 78.4683</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_e714aca76c24b5a4abc45306ee2c3d22.setContent(html_fc64e9cce2d449e7106c654578225087);
+            
+        
+
+        circle_marker_16283d0b0669d33ba29736ea489f28d1.bindPopup(popup_e714aca76c24b5a4abc45306ee2c3d22)
+        ;
+
+        
+    
+    
+            var circle_marker_c443bb5f79648bf13985af152c475a49 = L.circleMarker(
+                [17.403717999999998, 78.463197],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_fc3986d451c0f8f76d1d2003a7b5dc47 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c4f605f5260ef2212078cb317cde50bc = $(`<div id="html_c4f605f5260ef2212078cb317cde50bc" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">LAKDIKAPUL</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>58</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>LKPL</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4037, 78.4632</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_fc3986d451c0f8f76d1d2003a7b5dc47.setContent(html_c4f605f5260ef2212078cb317cde50bc);
+            
+        
+
+        circle_marker_c443bb5f79648bf13985af152c475a49.bindPopup(popup_fc3986d451c0f8f76d1d2003a7b5dc47)
+        ;
+
+        
+    
+    
+            var circle_marker_702f76fedac6109c6aa78a03735cacea = L.circleMarker(
+                [17.41298, 78.46106],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_70b1d9941f5fb51da0f8ecef10220a15 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a4c806652f276a4794b7523c42679416 = $(`<div id="html_a4c806652f276a4794b7523c42679416" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">KHAIRATABAD</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>58</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>KQD</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4130, 78.4611</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_70b1d9941f5fb51da0f8ecef10220a15.setContent(html_a4c806652f276a4794b7523c42679416);
+            
+        
+
+        circle_marker_702f76fedac6109c6aa78a03735cacea.bindPopup(popup_70b1d9941f5fb51da0f8ecef10220a15)
+        ;
+
+        
+    
+    
+            var circle_marker_058ba4c821294a8110c69bd36a079e04 = L.circleMarker(
+                [17.423578, 78.463111],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_d17c59772e81dc5dd5343e99930353c5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_960c9641b3ce6af4608baf0614953a0e = $(`<div id="html_960c9641b3ce6af4608baf0614953a0e" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">NECKLACE ROAD</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>58</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>NLRD</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4236, 78.4631</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_d17c59772e81dc5dd5343e99930353c5.setContent(html_960c9641b3ce6af4608baf0614953a0e);
+            
+        
+
+        circle_marker_058ba4c821294a8110c69bd36a079e04.bindPopup(popup_d17c59772e81dc5dd5343e99930353c5)
+        ;
+
+        
+    
+    
+            var circle_marker_a713fe0ba670df3ff68c35f2d1508292 = L.circleMarker(
+                [17.44572, 78.45221],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_b9759d67b8e2561adfbdfd0422352d2e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b600ef3c168e2780c95fe5460a614aaf = $(`<div id="html_b600ef3c168e2780c95fe5460a614aaf" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">NATURE CURE HOSPITAL</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>108</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>NCHS</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4457, 78.4522</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_b9759d67b8e2561adfbdfd0422352d2e.setContent(html_b600ef3c168e2780c95fe5460a614aaf);
+            
+        
+
+        circle_marker_a713fe0ba670df3ff68c35f2d1508292.bindPopup(popup_b9759d67b8e2561adfbdfd0422352d2e)
+        ;
+
+        
+    
+    
+            var marker_936f7e40ffa13720328a0b32fa3b2900 = L.marker(
+                [17.44572, 78.45221],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_1ee434300417e985e071c1465f68e749 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            NATURE CURE HOSPITAL\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_936f7e40ffa13720328a0b32fa3b2900.setIcon(div_icon_1ee434300417e985e071c1465f68e749);
+            
+    
+            var circle_marker_ac134d6bc491ac2f1c4ec6528173743b = L.circleMarker(
+                [17.45588, 78.45008],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_07a7ec02fe9d96c60011bca2ec86c00f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6d622549540545e7d0d17a8b48c108ed = $(`<div id="html_6d622549540545e7d0d17a8b48c108ed" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">FATEHNAGAR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>108</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>FNB</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4559, 78.4501</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_07a7ec02fe9d96c60011bca2ec86c00f.setContent(html_6d622549540545e7d0d17a8b48c108ed);
+            
+        
+
+        circle_marker_ac134d6bc491ac2f1c4ec6528173743b.bindPopup(popup_07a7ec02fe9d96c60011bca2ec86c00f)
+        ;
+
+        
+    
+    
+            var marker_df43699acce2c98ff2e66d9031eb2ff1 = L.marker(
+                [17.45588, 78.45008],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_dc9ee04a3d35ff094f99d1fd19b9a2ee = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            FATEHNAGAR\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_df43699acce2c98ff2e66d9031eb2ff1.setIcon(div_icon_dc9ee04a3d35ff094f99d1fd19b9a2ee);
+            
+    
+            var circle_marker_57b57dcd29585c8b103f21c6074c12d2 = L.circleMarker(
+                [17.46256, 78.43016],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_c10f8868dbbd4e43b228c8699330b519 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c4d82122fd5b57134c8e5148f06d0722 = $(`<div id="html_c4d82122fd5b57134c8e5148f06d0722" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">BHARATNAGAR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>108</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>BTNR</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4626, 78.4302</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_c10f8868dbbd4e43b228c8699330b519.setContent(html_c4d82122fd5b57134c8e5148f06d0722);
+            
+        
+
+        circle_marker_57b57dcd29585c8b103f21c6074c12d2.bindPopup(popup_c10f8868dbbd4e43b228c8699330b519)
+        ;
+
+        
+    
+    
+            var marker_43088f0f92ccc129e7fb6443b602b49c = L.marker(
+                [17.46256, 78.43016],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_55f5f91c55c3dd1c2ac2a60e7505af29 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            BHARATNAGAR\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_43088f0f92ccc129e7fb6443b602b49c.setIcon(div_icon_55f5f91c55c3dd1c2ac2a60e7505af29);
+            
+    
+            var circle_marker_c551175b84de76836563edf10d2d42fd = L.circleMarker(
+                [17.45918, 78.40782],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_09b4b2fcc59285122f94986c0cda43d9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9694cccc9add1afb4d86a8945fd47c8f = $(`<div id="html_9694cccc9add1afb4d86a8945fd47c8f" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">BORABANDA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>108</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>BRBD</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4592, 78.4078</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_09b4b2fcc59285122f94986c0cda43d9.setContent(html_9694cccc9add1afb4d86a8945fd47c8f);
+            
+        
+
+        circle_marker_c551175b84de76836563edf10d2d42fd.bindPopup(popup_09b4b2fcc59285122f94986c0cda43d9)
+        ;
+
+        
+    
+    
+            var marker_42504aa8e4b5330fb4e556707e30c45d = L.marker(
+                [17.45918, 78.40782],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_606f6f1c7277957ba2bb35dd9127021a = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            BORABANDA\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_42504aa8e4b5330fb4e556707e30c45d.setIcon(div_icon_606f6f1c7277957ba2bb35dd9127021a);
+            
+    
+            var circle_marker_e16520f3579156075dfe77e13aae7e69 = L.circleMarker(
+                [17.46978, 78.38524100000002],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_ae281038c70e81866c703f5d69ae6570 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f48a322c13dc3ff605ca31d298629742 = $(`<div id="html_f48a322c13dc3ff605ca31d298629742" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">HITECH CITY</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>108</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>HTCY</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4698, 78.3852</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_ae281038c70e81866c703f5d69ae6570.setContent(html_f48a322c13dc3ff605ca31d298629742);
+            
+        
+
+        circle_marker_e16520f3579156075dfe77e13aae7e69.bindPopup(popup_ae281038c70e81866c703f5d69ae6570)
+        ;
+
+        
+    
+    
+            var marker_ce01dbe9a34d59162599acc7d346e7b6 = L.marker(
+                [17.46978, 78.38524100000002],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_ac03f3478c443b76ea6ec94c3253c5c9 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            HITECH CITY\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_ce01dbe9a34d59162599acc7d346e7b6.setIcon(div_icon_ac03f3478c443b76ea6ec94c3253c5c9);
+            
+    
+            var circle_marker_1b3666c107d19199ab09b240256d6959 = L.circleMarker(
+                [17.482695, 78.363075],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_568d2a883c5a3dd958055ccd3e6327d9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_284d08d9f9bd4524014a1002528fceb2 = $(`<div id="html_284d08d9f9bd4524014a1002528fceb2" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">HAFIZPETA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>108</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>HFZ</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4827, 78.3631</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_568d2a883c5a3dd958055ccd3e6327d9.setContent(html_284d08d9f9bd4524014a1002528fceb2);
+            
+        
+
+        circle_marker_1b3666c107d19199ab09b240256d6959.bindPopup(popup_568d2a883c5a3dd958055ccd3e6327d9)
+        ;
+
+        
+    
+    
+            var marker_2ac02bf28eaa7263897c0dfc366cf2c2 = L.marker(
+                [17.482695, 78.363075],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_b0edbb5e78563338826e45de64f17102 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            HAFIZPETA\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_2ac02bf28eaa7263897c0dfc366cf2c2.setIcon(div_icon_b0edbb5e78563338826e45de64f17102);
+            
+    
+            var circle_marker_59d9ebb6818df1df1360e8576aef85b2 = L.circleMarker(
+                [17.48738, 78.33271],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_91eeb762f54d1637a70b051fd5cdd5e4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f6c342d84e20fce8e665034090943e8a = $(`<div id="html_f6c342d84e20fce8e665034090943e8a" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">CHANDANAGAR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>108</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>CDNR</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4874, 78.3327</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_91eeb762f54d1637a70b051fd5cdd5e4.setContent(html_f6c342d84e20fce8e665034090943e8a);
+            
+        
+
+        circle_marker_59d9ebb6818df1df1360e8576aef85b2.bindPopup(popup_91eeb762f54d1637a70b051fd5cdd5e4)
+        ;
+
+        
+    
+    
+            var marker_a44de86ed7aca0073bee7fe4dcafa9cd = L.marker(
+                [17.48738, 78.33271],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_2094691ad4adf1c9cb9cd2b75e89bc33 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            CHANDANAGAR\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_a44de86ed7aca0073bee7fe4dcafa9cd.setIcon(div_icon_2094691ad4adf1c9cb9cd2b75e89bc33);
+            
+    
+            var circle_marker_ba0266f3c85e4277108f583eed2d88b2 = L.circleMarker(
+                [17.34132, 78.48244],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.407407407407407, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_b1dedbbdb20d4745f23b469ee587d838 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9b6234a4b8113d6ff5d42749220a6655 = $(`<div id="html_9b6234a4b8113d6ff5d42749220a6655" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">HUPPUGUDA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>80</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>HPG</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.3413, 78.4824</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_b1dedbbdb20d4745f23b469ee587d838.setContent(html_9b6234a4b8113d6ff5d42749220a6655);
+            
+        
+
+        circle_marker_ba0266f3c85e4277108f583eed2d88b2.bindPopup(popup_b1dedbbdb20d4745f23b469ee587d838)
+        ;
+
+        
+    
+    
+            var marker_01314744515ee805913df3f5f1875e6c = L.marker(
+                [17.34132, 78.48244],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_f42e97e8b7d98dc2b403ed1b6e9dbe87 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            HUPPUGUDA\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_01314744515ee805913df3f5f1875e6c.setIcon(div_icon_f42e97e8b7d98dc2b403ed1b6e9dbe87);
+            
+    
+            var circle_marker_d90f3669c55d5550333cf81877666911 = L.circleMarker(
+                [17.36001, 78.49207],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.407407407407407, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_dd9db41adf251f81ccfe11eca4bb4087 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_73c99dfe36ee73e26a3a2914741d7780 = $(`<div id="html_73c99dfe36ee73e26a3a2914741d7780" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">YAKUTPURA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>80</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>YKA</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.3600, 78.4921</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_dd9db41adf251f81ccfe11eca4bb4087.setContent(html_73c99dfe36ee73e26a3a2914741d7780);
+            
+        
+
+        circle_marker_d90f3669c55d5550333cf81877666911.bindPopup(popup_dd9db41adf251f81ccfe11eca4bb4087)
+        ;
+
+        
+    
+    
+            var marker_c7ebe439a74c8ae86220f8a1d8358adc = L.marker(
+                [17.36001, 78.49207],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_425f11b88c69db26c64a3779f26ae935 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            YAKUTPURA\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_c7ebe439a74c8ae86220f8a1d8358adc.setIcon(div_icon_425f11b88c69db26c64a3779f26ae935);
+            
+    
+            var circle_marker_126986657a14f06c093053aab5e5b764 = L.circleMarker(
+                [17.36659, 78.49037],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.407407407407407, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_ec16d9f6c94dff366ec2f2be5d1ad0ce = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_284b2e6d8fef67b0ea273e7e42404e47 = $(`<div id="html_284b2e6d8fef67b0ea273e7e42404e47" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">DABIRPURA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>80</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>DQR</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.3666, 78.4904</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_ec16d9f6c94dff366ec2f2be5d1ad0ce.setContent(html_284b2e6d8fef67b0ea273e7e42404e47);
+            
+        
+
+        circle_marker_126986657a14f06c093053aab5e5b764.bindPopup(popup_ec16d9f6c94dff366ec2f2be5d1ad0ce)
+        ;
+
+        
+    
+    
+            var marker_0f2ff67c5ae074c4f2d86e5257c9a41a = L.marker(
+                [17.36659, 78.49037],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_22dafe0ea2376f4f3640c0719c9ba3b0 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            DABIRPURA\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_0f2ff67c5ae074c4f2d86e5257c9a41a.setIcon(div_icon_22dafe0ea2376f4f3640c0719c9ba3b0);
+            
+    
+            var circle_marker_fb8bd503afab1915d3a30c12afcf4173 = L.circleMarker(
+                [17.40218, 78.51121],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.407407407407407, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_7d466408dc76b2c1d824bcdea6a4ebd6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_90b40682158fc4e6e8c047e95dc8d704 = $(`<div id="html_90b40682158fc4e6e8c047e95dc8d704" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">VIDYA NAGAR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>80</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>VAR</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4022, 78.5112</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_7d466408dc76b2c1d824bcdea6a4ebd6.setContent(html_90b40682158fc4e6e8c047e95dc8d704);
+            
+        
+
+        circle_marker_fb8bd503afab1915d3a30c12afcf4173.bindPopup(popup_7d466408dc76b2c1d824bcdea6a4ebd6)
+        ;
+
+        
+    
+    
+            var marker_4ac26367f34cd6a754b4fca973ce018f = L.marker(
+                [17.40218, 78.51121],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_6025e5b17dc0bea782081daa862d3277 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            VIDYA NAGAR\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_4ac26367f34cd6a754b4fca973ce018f.setIcon(div_icon_6025e5b17dc0bea782081daa862d3277);
+            
+    
+            var circle_marker_043aba414d24cc4f447eeeebbfd4a5e1 = L.circleMarker(
+                [17.4116, 78.51839],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.407407407407407, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_054849f763d4bb8ab426349337abb49b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bec1583fdd41a6c11b7e94ce49fedac3 = $(`<div id="html_bec1583fdd41a6c11b7e94ce49fedac3" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">JAMAI OSMANIA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>80</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>JOO</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4116, 78.5184</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_054849f763d4bb8ab426349337abb49b.setContent(html_bec1583fdd41a6c11b7e94ce49fedac3);
+            
+        
+
+        circle_marker_043aba414d24cc4f447eeeebbfd4a5e1.bindPopup(popup_054849f763d4bb8ab426349337abb49b)
+        ;
+
+        
+    
+    
+            var marker_e3e59c2114a562aa7bff90d1024ffe22 = L.marker(
+                [17.4116, 78.51839],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_58448a9d5835bbb9df799c7b60463bc8 = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            JAMAI OSMANIA\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_e3e59c2114a562aa7bff90d1024ffe22.setIcon(div_icon_58448a9d5835bbb9df799c7b60463bc8);
+            
+    
+            var circle_marker_f662244d3eacad8bbe9e76dc0a5e92e9 = L.circleMarker(
+                [17.41846, 78.519995],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.407407407407407, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_4c7c53b3173c11b60db4d8132e4d48d9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_091deb1200c69b61cb2b0b1beacde3a1 = $(`<div id="html_091deb1200c69b61cb2b0b1beacde3a1" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">ARTS COLLEGE</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>80</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>ATC</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4185, 78.5200</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_4c7c53b3173c11b60db4d8132e4d48d9.setContent(html_091deb1200c69b61cb2b0b1beacde3a1);
+            
+        
+
+        circle_marker_f662244d3eacad8bbe9e76dc0a5e92e9.bindPopup(popup_4c7c53b3173c11b60db4d8132e4d48d9)
+        ;
+
+        
+    
+    
+            var marker_7184aedc6e659eeed20d5fe4d2a98784 = L.marker(
+                [17.41846, 78.519995],
+                {
+}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+            var div_icon_2b02b9c3332ba28f1947ff5be5397e3a = L.divIcon({
+  "html": "\n                        \u003cdiv style=\"font-size: 9px; font-weight: bold; \n                                    color: white; background-color: rgba(0,0,0,0.7); \n                                    padding: 2px 4px; border-radius: 3px; \n                                    white-space: nowrap;\"\u003e\n                            ARTS COLLEGE\n                        \u003c/div\u003e\n                    ",
+  "className": "empty",
+});
+        
+    
+                marker_7184aedc6e659eeed20d5fe4d2a98784.setIcon(div_icon_2b02b9c3332ba28f1947ff5be5397e3a);
+            
+    
+            var circle_marker_8e5f30dacef4551699b1d7942787528d = L.circleMarker(
+                [17.43287, 78.48722],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.296296296296298, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_6ffa8ebb8c680fc709fdb8a300297f1f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_adffd6a58342e1f92a6176991370eaa3 = $(`<div id="html_adffd6a58342e1f92a6176991370eaa3" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">JAMES STREET</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>68</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>JET</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4329, 78.4872</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_6ffa8ebb8c680fc709fdb8a300297f1f.setContent(html_adffd6a58342e1f92a6176991370eaa3);
+            
+        
+
+        circle_marker_8e5f30dacef4551699b1d7942787528d.bindPopup(popup_6ffa8ebb8c680fc709fdb8a300297f1f)
+        ;
+
+        
+    
+    
+            var circle_marker_30504638be16299023c5522579599c3d = L.circleMarker(
+                [17.43561, 78.47672],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.296296296296298, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_31fdea5e77909332893d9f343d8a0705 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a464cfaa12876df464fd2916626bce67 = $(`<div id="html_a464cfaa12876df464fd2916626bce67" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">SANJEEVAIAH PARK</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>68</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>SJVP</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4356, 78.4767</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_31fdea5e77909332893d9f343d8a0705.setContent(html_a464cfaa12876df464fd2916626bce67);
+            
+        
+
+        circle_marker_30504638be16299023c5522579599c3d.bindPopup(popup_31fdea5e77909332893d9f343d8a0705)
+        ;
+
+        
+    
+    
+            var circle_marker_47432ad5726569d9393efe8a00f509b5 = L.circleMarker(
+                [17.440775, 78.524823],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.648148148148148, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_d608e7c094153abaeffc70d4cae4f6bf = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3a2574412b635a9c258a9a0b558b1988 = $(`<div id="html_3a2574412b635a9c258a9a0b558b1988" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">LALAGUDA GATE</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>7</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>LGDH</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4408, 78.5248</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_d608e7c094153abaeffc70d4cae4f6bf.setContent(html_3a2574412b635a9c258a9a0b558b1988);
+            
+        
+
+        circle_marker_47432ad5726569d9393efe8a00f509b5.bindPopup(popup_d608e7c094153abaeffc70d4cae4f6bf)
+        ;
+
+        
+    
+    
+            var circle_marker_78f1d33e36b960f0e63323a049261391 = L.circleMarker(
+                [17.456537, 78.53164],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_2330f24d278a2845b1d7f4838f312ffc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1b1f4eb664247ba9ecf1e066ee0657ab = $(`<div id="html_1b1f4eb664247ba9ecf1e066ee0657ab" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">DAYANAND NAGAR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>4</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>DYE</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4565, 78.5316</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_2330f24d278a2845b1d7f4838f312ffc.setContent(html_1b1f4eb664247ba9ecf1e066ee0657ab);
+            
+        
+
+        circle_marker_78f1d33e36b960f0e63323a049261391.bindPopup(popup_2330f24d278a2845b1d7f4838f312ffc)
+        ;
+
+        
+    
+    
+            var circle_marker_91ec896173732536afa19977795941f2 = L.circleMarker(
+                [17.461531, 78.53296999999998],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_fef23d719ae5395c62f690ad0d6c9426 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bcde7d17c47b24c6ff9aa88acd6bccc8 = $(`<div id="html_bcde7d17c47b24c6ff9aa88acd6bccc8" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">SAFILGUDA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>4</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>SFX</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4615, 78.5330</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_fef23d719ae5395c62f690ad0d6c9426.setContent(html_bcde7d17c47b24c6ff9aa88acd6bccc8);
+            
+        
+
+        circle_marker_91ec896173732536afa19977795941f2.bindPopup(popup_fef23d719ae5395c62f690ad0d6c9426)
+        ;
+
+        
+    
+    
+            var circle_marker_6b25de736e5fb7ebf0744a37b96c597e = L.circleMarker(
+                [17.476719, 78.52889300000002],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_ffc8d9784f204efade7a1af74cf60e30 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_acd73fab0566adb0acd9721047d88a5a = $(`<div id="html_acd73fab0566adb0acd9721047d88a5a" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">RMKRSHNAPRM GTE</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>4</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>RKO</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4767, 78.5289</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_ffc8d9784f204efade7a1af74cf60e30.setContent(html_acd73fab0566adb0acd9721047d88a5a);
+            
+        
+
+        circle_marker_6b25de736e5fb7ebf0744a37b96c597e.bindPopup(popup_ffc8d9784f204efade7a1af74cf60e30)
+        ;
+
+        
+    
+    
+            var circle_marker_6ecc0c676856f57f8409ae6d5ec4b992 = L.circleMarker(
+                [17.486829, 78.527005],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_f47ccadbac69c8102d7115d58593069c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7e255e3f741e5c4ba2adf2c390331526 = $(`<div id="html_7e255e3f741e5c4ba2adf2c390331526" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">AMMUGUDA</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>4</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>AMQ</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4868, 78.5270</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_f47ccadbac69c8102d7115d58593069c.setContent(html_7e255e3f741e5c4ba2adf2c390331526);
+            
+        
+
+        circle_marker_6ecc0c676856f57f8409ae6d5ec4b992.bindPopup(popup_f47ccadbac69c8102d7115d58593069c)
+        ;
+
+        
+    
+    
+            var circle_marker_efc9f8305be97ab3fefd33a79bbba8bf = L.circleMarker(
+                [17.494934, 78.51889399999997],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_16cfbb05407222b80cf23e33b7373ad9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e32bc20e9a80921bd37dd7d1a5234a31 = $(`<div id="html_e32bc20e9a80921bd37dd7d1a5234a31" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">CAVALRY BARRCKS</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>4</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>CVB</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.4949, 78.5189</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_16cfbb05407222b80cf23e33b7373ad9.setContent(html_e32bc20e9a80921bd37dd7d1a5234a31);
+            
+        
+
+        circle_marker_efc9f8305be97ab3fefd33a79bbba8bf.bindPopup(popup_16cfbb05407222b80cf23e33b7373ad9)
+        ;
+
+        
+    
+    
+            var circle_marker_c479bdee9ea9ea047eb39b87344ec8e9 = L.circleMarker(
+                [17.505289, 78.514516],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_e67480bd6570e4ab5f87ca6c4e07ca03 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3e60f40c33092b5602cd68deba63005d = $(`<div id="html_3e60f40c33092b5602cd68deba63005d" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">ALWAL HALT</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>4</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>ALW</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.5053, 78.5145</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_e67480bd6570e4ab5f87ca6c4e07ca03.setContent(html_3e60f40c33092b5602cd68deba63005d);
+            
+        
+
+        circle_marker_c479bdee9ea9ea047eb39b87344ec8e9.bindPopup(popup_e67480bd6570e4ab5f87ca6c4e07ca03)
+        ;
+
+        
+    
+    
+            var circle_marker_56d4d28a37ded1bfbeccf87c0a81fca6 = L.circleMarker(
+                [17.51764, 78.51568],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.37037037037037, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_7558721db7af0ba4bf09e2e4cdd92021 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a1ad83cb444d1f95061d536999ce0118 = $(`<div id="html_a1ad83cb444d1f95061d536999ce0118" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">BOLARUM BAZAR</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>4</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>BOZ</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.5176, 78.5157</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_7558721db7af0ba4bf09e2e4cdd92021.setContent(html_a1ad83cb444d1f95061d536999ce0118);
+            
+        
+
+        circle_marker_56d4d28a37ded1bfbeccf87c0a81fca6.bindPopup(popup_7558721db7af0ba4bf09e2e4cdd92021)
+        ;
+
+        
+    
+    
+            var circle_marker_5c8fc3b36d0e86d0e67544ad2e161860 = L.circleMarker(
+                [17.32359, 78.4374],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.296296296296296, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_cb2658402ec6d20fd3fdd0dcb7649008 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_67fe6a1eb51679d1d58c7442b358631e = $(`<div id="html_67fe6a1eb51679d1d58c7442b358631e" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">NPA SHIVRAMPALLI</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>14</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>NSVP</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.3236, 78.4374</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_cb2658402ec6d20fd3fdd0dcb7649008.setContent(html_67fe6a1eb51679d1d58c7442b358631e);
+            
+        
+
+        circle_marker_5c8fc3b36d0e86d0e67544ad2e161860.bindPopup(popup_cb2658402ec6d20fd3fdd0dcb7649008)
+        ;
+
+        
+    
+    
+            var circle_marker_0fed07ad47533eed53b86ef0911ccc52 = L.circleMarker(
+                [17.56896, 78.48779],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.277777777777778, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_6b2871ec3d2310f744ab2fa0aa7ccece = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6319b8dea6a91c595878033979e3aeeb = $(`<div id="html_6319b8dea6a91c595878033979e3aeeb" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">G POCHAMPALLI</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>3</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>GDPL</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.5690, 78.4878</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_6b2871ec3d2310f744ab2fa0aa7ccece.setContent(html_6319b8dea6a91c595878033979e3aeeb);
+            
+        
+
+        circle_marker_0fed07ad47533eed53b86ef0911ccc52.bindPopup(popup_6b2871ec3d2310f744ab2fa0aa7ccece)
+        ;
+
+        
+    
+    
+            var circle_marker_8af335b98f402dd6e22ef5269be13230 = L.circleMarker(
+                [17.580867, 78.983974],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.185185185185185, "stroke": true, "weight": 2}
+            ).addTo(map_5312eb4665fe3ce71dcbb1396da6b2c2);
+        
+    
+        var popup_5a5acb9a862596caf923dd6fa640634e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_dd0960c14e06b3387428b39641cc1ecd = $(`<div id="html_dd0960c14e06b3387428b39641cc1ecd" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; width: 200px;">                 <h4 style="margin: 0 0 10px 0; color: #2c3e50;">WANGAPALLI</h4>                 <table style="width: 100%; font-size: 12px;">                     <tr>                         <td><strong>Services/day:</strong></td>                         <td>2</td>                     </tr>                     <tr>                         <td><strong>Station ID:</strong></td>                         <td>WP</td>                     </tr>                     <tr>                         <td><strong>Location:</strong></td>                         <td>17.5809, 78.9840</td>                     </tr>                 </table>             </div>             </div>`)[0];
+                popup_5a5acb9a862596caf923dd6fa640634e.setContent(html_dd0960c14e06b3387428b39641cc1ecd);
+            
+        
+
+        circle_marker_8af335b98f402dd6e22ef5269be13230.bindPopup(popup_5a5acb9a862596caf923dd6fa640634e)
+        ;
+
+        
+    
+</script>
+</html>
